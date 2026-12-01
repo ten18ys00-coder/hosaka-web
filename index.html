@@ -1078,6 +1078,10 @@ table{font-size:13px}
 @media print{body.print-tp>*:not(#modal),body.print-cs>*:not(#modal){display:none!important}body.print-tp #modal,body.print-cs #modal{position:static;background:none;padding:0}body.print-tp .dlg,body.print-cs .dlg{box-shadow:none;max-height:none;width:100%;border-radius:0;overflow:visible;background:#fff}body.print-tp .dlg-h,body.print-tp .dlg-f,body.print-cs .dlg-h,body.print-cs .dlg-f{display:none}body.print-tp .dlg-b,body.print-cs .dlg-b{overflow:visible;max-height:none;padding:0}body.print-tp .tpd,body.print-cs .tpd{page:tpA4;font-size:12.5pt}@page tpA4{size:A4 portrait;margin:12mm}}
 
 
+.mq-red{color:var(--red);font-weight:700;line-height:1.8;margin:0 0 14px;font-size:16px}
+.sym-g{font-size:15px;font-weight:900;fill:#2a2420;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.sym-tools .sym-k{display:inline-block;min-width:18px;text-align:center;font-size:18px;color:var(--ink)}
+
 
 body{background:#fbfaf7;font-size:17px}
 #app .ks{padding-bottom:40px}
@@ -1193,13 +1197,14 @@ const MQL={onset:'症状が出た日',since:'いつから',trig:'きっかけ',w
 const MQT=['慢性','外傷','交通事故','労災'];
 const MQT_L={慢性:'慢性の痛み・不調',外傷:'ケガ（健康保険）',交通事故:'交通事故',労災:'労災（仕事中・通勤中）'};
 const MQT_KS={外傷:'ケガをされた方へ',交通事故:'交通事故でケガをされた方へ',労災:'お仕事中・通勤中にケガをされた方へ'};
-function mqSecs(m){const T=m.t||'慢性';return MQS.filter(s=>(!s.only||s.only===m.kind)&&(!s.for||s.for.includes(T))).map((s,i)=>({...s,n:i+2,q:s.q.filter(x=>(!x.only||x.only===m.kind)&&(!x.for||x.for.includes(T)))}))}
+function mqSecs(m){if(mqIs27(m))return mq27Secs(m);const T=m.t||'慢性';return MQS.filter(s=>(!s.only||s.only===m.kind)&&(!s.for||s.for.includes(T))).map((s,i)=>({...s,n:i+2,q:s.q.filter(x=>(!x.only||x.only===m.kind)&&(!x.for||x.for.includes(T)))}))}
 const MQ_SRC={'紹介':'ご紹介','広告':'広告','Googleマップ':'Googleマップ','栃ナビ':'栃ナビ','Yahooプレイス':'Yahoo!プレイス','HP':'ホームページ','Instagram':'Instagram','X':'X（旧Twitter）','Threads':'Threads','その他':'その他'};
 function mqQ(x){return mqQ0(x)+(x.hint?'<p class="hint mq-hint">'+h(x.hint)+'</p>':'')}
 function mqQ0(x){const A=MQ.a,k=x.k,v=A[k];
  if(x.ty==='text')return `<textarea data-mqt="${k}" rows="${x.rows||2}" aria-label="${h(x.l||'')}" placeholder="${h(x.ph||'')}">${h(v||'')}</textarea>`;
  if(x.ty==='line')return `<input type="text" data-mqt="${k}" value="${h(v||'')}" aria-label="${h(x.l||'')}"${x.im?' inputmode="'+x.im+'"':''}${x.ph?' placeholder="'+h(x.ph)+'"':''}>`;
- if(x.ty==='date')return `<input type="date" data-mqt="${k}" value="${h(v||'')}" aria-label="${h(x.l||'')}" style="max-width:220px">`;
+ if(x.ty==='date')return `<input type="date" data-mqt="${k}" value="${h(v||'')}" aria-label="${h(x.l||'')}" style="max-width:220px">`+(x.aprx?`<div class="chips" style="margin-top:6px">${['頃','わからない'].map(o=>`<label class="chip"><input type="checkbox" data-mq="${k}_x" value="${o}" ${(A[k+'_x']||[]).includes(o)?'checked':''}>${o}</label>`).join('')}</div>`:'');
+ if(x.ty==='sym')return symUI(MQ);
  if(x.ty==='scale')return `<div class="scale" role="radiogroup" aria-label="${h(x.l||'')}（0〜10）">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<label><input type="radio" name="mq-${k}" data-mq1="${k}" value="${n}" ${String(v)===String(n)?'checked':''}>${n}</label>`).join('')}</div><div class="scale-x" aria-hidden="true"><span>0：${h(x.lo||'')}</span><span>10：${h(x.hi||'')}</span></div>`;
  if(x.ty==='body')return `<div class="mq-bd"><div><div class="bd-tools" role="group" aria-label="印の種類">${Object.keys(MK).map(t=>`<button type="button" data-act="mq-pen" data-p="${t}" class="${MP===t?'on':''}"><i class="${t}"></i>${MK[t]}</button>`).join('')}<button type="button" data-act="mq-pen" data-p="erase" class="${MP==='erase'?'on':''}"><i class="erase"></i>消す</button></div><div class="body ed" id="mq-bd">${bodySVG(MQ.marks,true,[]).replaceAll('data-act="bd"','data-act="mq-bd"')}</div></div><p class="sub" id="mq-bdsum">${marksText(MQ.marks)||'紙の ○（痛み）・△（しびれ）・□（違和感）・斜線（動かしにくい）の場所を押してください。'}</p></div>`;
  const multi=x.ty==='chk',arr=multi?(v||[]):[v];
@@ -1222,6 +1227,7 @@ function tpDoc(t,p,opt){const o=opt||{},nm=o.name||(p?p.name:''),r=p&&S.records.
  ${t.note?`<section><h3>そのほか</h3><p>${h(t.note)}</p></section>`:''}
  ${o.web?'':`<footer class="tpd-sig"><div>上の説明を受けました。　　年　　月　　日<br>ご署名 ＿＿＿＿＿＿＿＿＿＿＿＿＿</div><div>担当：${h(t.by||'院長')}<br>ほさか整骨院　宇都宮市上戸祭町702-4　TEL 028-666-6141</div></footer>`}</article>`}
 function wa(d){if(!d)return '';const [y,m,dd]=String(d).split('-').map(Number);if(!y)return '';const v=y*10000+m*100+dd;const e=v>=20190501?['令和',y-2018]:v>=19890108?['平成',y-1988]:v>=19261225?['昭和',y-1925]:['',y];return e[0]+(e[1]===1&&e[0]?'元':e[1])+'年'+m+'月'+dd+'日'}
+const mqIs27=m=>m&&m.v===2027;
 
 /* ========= ほさか整骨院 患者さん用ページ（WEB問診票・治療計画書） ========= */
 const CLINIC='hosaka',SB_URL='https://gyvthlwsicjhrmszkvdc.supabase.co',SB_KEY='sb_publishable_mv5iUEYAPpSlxTbpOkebVQ_xdw53or0',TEL='028-666-6141';
