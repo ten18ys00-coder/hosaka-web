@@ -1197,7 +1197,7 @@ const MQL={onset:'症状が出た日',since:'いつから',trig:'きっかけ',w
 const MQT=['慢性','外傷','交通事故','労災'];
 const MQT_L={慢性:'慢性の痛み・不調',外傷:'ケガ（健康保険）',交通事故:'交通事故',労災:'労災（仕事中・通勤中）'};
 const MQT_KS={外傷:'ケガをされた方へ',交通事故:'交通事故でケガをされた方へ',労災:'お仕事中・通勤中にケガをされた方へ'};
-function mqSecs(m){if(mqIs27(m))return mq27Secs(m);const T=m.t||'慢性';return MQS.filter(s=>(!s.only||s.only===m.kind)&&(!s.for||s.for.includes(T))).map((s,i)=>({...s,n:i+2,q:s.q.filter(x=>(!x.only||x.only===m.kind)&&(!x.for||x.for.includes(T)))}))}
+function mqSecs(m){if(m&&m.kind==='事前')return mqPreSecs(m);if(mqIs27(m))return mq27Secs(m);const T=m.t||'慢性';return MQS.filter(s=>(!s.only||s.only===m.kind)&&(!s.for||s.for.includes(T))).map((s,i)=>({...s,n:i+2,q:s.q.filter(x=>(!x.only||x.only===m.kind)&&(!x.for||x.for.includes(T)))}))}
 const MQ_SRC={'紹介':'ご紹介','広告':'広告','Googleマップ':'Googleマップ','栃ナビ':'栃ナビ','Yahooプレイス':'Yahoo!プレイス','HP':'ホームページ','Instagram':'Instagram','X':'X（旧Twitter）','Threads':'Threads','その他':'その他'};
 function mqQ(x){return mqQ0(x)+(x.hint?'<p class="hint mq-hint">'+h(x.hint)+'</p>':'')}
 function mqQ0(x){const A=MQ.a,k=x.k,v=A[k];
@@ -1228,6 +1228,16 @@ function tpDoc(t,p,opt){const o=opt||{},nm=o.name||(p?p.name:''),r=p&&S.records.
  ${o.web?'':`<footer class="tpd-sig"><div>上の説明を受けました。　　年　　月　　日<br>ご署名 ＿＿＿＿＿＿＿＿＿＿＿＿＿</div><div>担当：${h(t.by||'院長')}<br>ほさか整骨院　宇都宮市上戸祭町702-4　TEL 028-666-6141</div></footer>`}</article>`}
 function wa(d){if(!d)return '';const [y,m,dd]=String(d).split('-').map(Number);if(!y)return '';const v=y*10000+m*100+dd;const e=v>=20190501?['令和',y-2018]:v>=19890108?['平成',y-1988]:v>=19261225?['昭和',y-1925]:['',y];return e[0]+(e[1]===1&&e[0]?'元':e[1])+'年'+m+'月'+dd+'日'}
 const mqIs27=m=>m&&m.v===2027;
+const KEGA_T={'ケガではない':'慢性','ケガ（仕事中・通勤中ではない）':'外傷','仕事中・通勤中のケガ':'労災','交通事故':'交通事故'};
+const PRE_RED_HINT='あてはまるものがある方は、ご来院の前にお電話ください（028-666-6141）。とても強い症状のときは、救急の受診を優先してください。';
+const MQPRE=[
+ {t:'いちばん困っていること',q:[{k:'trouble',l:'ひと言で大丈夫です',s:'困っていること',ty:'text',rows:2,ph:'例）朝起きると腰が痛い／右足首をひねった'}]},
+ {t:'いつからですか？',q:[{k:'since',s:'いつから',ty:'one',o:['今日','3日以内','1週間以内','1か月以内','3か月以内','半年以内','1年以上前']}]},
+ {t:'ケガですか？',q:[{k:'kega',s:'ケガ',ty:'one',o:Object.keys(KEGA_T),hint:'お仕事中・通勤中のケガと交通事故は、手続きが変わります。'}]},
+ {t:'いま、次の症状はありますか？',q:[{k:'hRed',s:'すぐ連絡が必要な症状',ty:'chk',o:['じっとしていても強く痛む・夜も眠れない','熱がある','しびれや力の入りにくさが、急に出た・広がっている','おしっこ・便が出にくい、もれる','あてはまらない'],hint:PRE_RED_HINT}]},
+ {t:'当院を何で知りましたか？',q:[{k:'srcs',l:'あてはまるものすべて',s:'来院経路',ty:'chk',o:Object.keys(MQ_SRC).filter(x=>x!=='その他'),other:1},{k:'srcName',l:'ご紹介の方のお名前',s:'紹介者',ty:'line'}]}];
+const mqPreSecs=()=>MQPRE.map((s,j)=>({...s,n:j+1}));
+const preRed=A=>(A.hRed||[]).filter(x=>x!=='あてはまらない');
 
 /* ========= ほさか整骨院 患者さん用ページ（WEB問診票・治療計画書） ========= */
 const CLINIC='hosaka',SB_URL='https://gyvthlwsicjhrmszkvdc.supabase.co',SB_KEY='sb_publishable_mv5iUEYAPpSlxTbpOkebVQ_xdw53or0',TEL='028-666-6141';
@@ -1252,23 +1262,23 @@ async function monBoot(tok){TOK=tok;msg('読み込んでいます','少しお待
  if(!r){msg('このリンクは使えません','お手数ですが、届いたメッセージのリンクをもう一度開いてください。<br>うまくいかないときは、お電話（'+telLink+'）でご連絡ください。');return}
  if(r.done){dDrop();msg('ありがとうございます','問診票は、すでに受け取っています。<br>ご来院を、お待ちしております。');return}
  if(r.expired){msg('リンクの期限が切れています','お手数ですが、院にご連絡ください（'+telLink+'）。新しいリンクをお送りします。');return}
- MQ={kind:r.kind||'初診',t:r.t||'慢性',name:r.name||'',a:{},marks:{},p:{}};dLoad();KS={done:false,err:'',busy:false};monRender()}
-function monRender(){const m=MQ,ini=m.kind==='初診';
- if(KS.done){APP().innerHTML=`<div class="ks">${head()}<div class="ks-done"><div><b>ありがとうございました</b><p>${h(m.name)} 様の問診票を受け取りました。<br>ご来院を、お待ちしております。</p><p class="sub" style="font-size:15px">ご予約の変更・キャンセルは、お電話（${telLink}）でご連絡ください。</p></div></div></div>`;return}
+ MQ={kind:r.kind||'初診',t:r.t||'慢性',name:r.name||'',a:{},marks:{},p:{}};if(MQ.kind==='事前')document.title='ご来院前の質問｜ほさか整骨院';dLoad();KS={done:false,err:'',busy:false};monRender()}
+function monRender(){const m=MQ,ini=m.kind==='初診',pre=m.kind==='事前';
+ if(KS.done){APP().innerHTML=`<div class="ks">${head()}<div class="ks-done"><div><b>ありがとうございました</b><p>${h(m.name)} 様の${pre?'お答え':'問診票'}を受け取りました。<br>ご来院を、お待ちしております。</p>${pre&&preRed(m.a).length?`<p class="warn" style="font-size:16px">「いま、次の症状はありますか？」にあてはまるものがありました。ご来院の前に、お電話（${telLink}）でご連絡ください。とても強い症状のときは、救急の受診を優先してください。</p>`:''}<p class="sub" style="font-size:15px">ご予約の変更・キャンセルは、お電話（${telLink}）でご連絡ください。</p></div></div></div>`;return}
  const f=(k,l,type,extra)=>`<div><label class="lbl" for="mqp-${k}">${l}</label><input type="${type||'text'}" id="mqp-${k}" data-mqp="${k}" value="${h(m.p[k]||'')}" ${extra||''}></div>`;
  const sec=(n,t,body)=>`<section class="mq-s"><h4><span class="n">${n}</span>${t}</h4>${body}</section>`;
  APP().innerHTML=`<div class="ks">${head()}
- <h1>${ini?'初診':'再診'}問診票</h1>${MQT_KS[m.t]?'<p class="ks-t">'+h(MQT_KS[m.t])+'</p>':''}<p class="lead">${h(m.name)} 様　${ini?'このたびは、ほさか整骨院をご予約いただき、ありがとうございます。':'いつもありがとうございます。'}安全に施術を行うため、ご来院の前に、わかる範囲でご記入ください（5分ほどです）。書いていただいた内容は、院だけで大切に使います。</p>
+ ${pre?`<h1>ご来院前の5つの質問</h1><p class="lead">${h(m.name)} 様　ご予約ありがとうございます。ご来院の前に、5つだけ教えてください（1分ほどです）。くわしいことは、ご来院のときにうかがいます。</p>`:`<h1>${ini?'初診':'再診'}問診票</h1>${MQT_KS[m.t]?'<p class="ks-t">'+h(MQT_KS[m.t])+'</p>':''}<p class="lead">${h(m.name)} 様　${ini?'このたびは、ほさか整骨院をご予約いただき、ありがとうございます。':'いつもありがとうございます。'}安全に施術を行うため、ご来院の前に、わかる範囲でご記入ください（5分ほどです）。書いていただいた内容は、院だけで大切に使います。</p>`}
  <div class="mq">
- ${sec(1,'基本情報',ini?`<div class="g2">${f('kana','フリガナ')}${f('birth','生年月日','date')}<div><label class="lbl" for="mqp-sex">性別</label><select id="mqp-sex" data-mqp="sex">${['','男','女','その他','回答しない'].map(x=>`<option value="${x}" ${m.p.sex===x?'selected':''}>${x||'選んでください'}</option>`).join('')}</select></div>${f('zip','郵便番号','text','inputmode="numeric" autocomplete="postal-code"')}${f('addr','ご住所','text','autocomplete="street-address"')}${f('job','ご職業')}</div>
+ ${pre?'':sec(1,'基本情報',ini?`<div class="g2">${f('kana','フリガナ')}${f('birth','生年月日','date')}<div><label class="lbl" for="mqp-sex">性別</label><select id="mqp-sex" data-mqp="sex">${['','男','女','その他','回答しない'].map(x=>`<option value="${x}" ${m.p.sex===x?'selected':''}>${x||'選んでください'}</option>`).join('')}</select></div>${f('zip','郵便番号','text','inputmode="numeric" autocomplete="postal-code"')}${f('addr','ご住所','text','autocomplete="street-address"')}${f('job','ご職業')}</div>
   <div class="mq-q" style="margin-top:10px"><span>当院を何で知りましたか</span><div class="chips">${Object.keys(MQ_SRC).map(o=>`<label class="chip"><input type="radio" name="mq-src" data-mq1="src" value="${o}" ${m.a.src===o?'checked':''}>${o}</label>`).join('')}</div><input type="text" data-mqt="srcName" value="${h(m.a.srcName||'')}" placeholder="ご紹介のときは、ご紹介者のお名前" style="margin-top:6px"></div>`
   :`<div class="g2">${f('birth','生年月日','date')}<div><label class="lbl" for="mq-pv">前回のご来院の時期</label><input type="text" id="mq-pv" data-mqt="prevVisit" value="${h(m.a.prevVisit||'')}" placeholder="例）2025年8月ごろ"></div></div>`)}
  ${mqSecs(m).map(x=>sec(x.n,x.t,x.q.map(q=>`<div class="mq-q">${q.l?'<span>'+h(q.l)+'</span>':''}${mqQ(q).replace('紙の ○（痛み）・△（しびれ）・□（違和感）・斜線（動かしにくい）の場所を押してください。','上で印の種類を選んでから、気になる場所を押してください。もう一度押すと消えます。')}</div>`).join(''))).join('')}
  </div>${KS.err?'<p class="warn" style="margin-top:12px">'+h(KS.err)+'</p>':''}
- <div class="ks-send"><button type="button" class="btn" data-act="ks-send" ${KS.busy?'disabled':''}>${KS.busy?'送っています…':'記入が終わったら、ここを押して送る'}</button></div>
+ <div class="ks-send"><button type="button" class="btn" data-act="ks-send" ${KS.busy?'disabled':''}>${KS.busy?'送っています…':pre?'送る':'記入が終わったら、ここを押して送る'}</button></div>
  <p class="sub" style="text-align:center;font-size:13px">書きかけの内容は、このスマホの中にだけ一時的に残ります。送ると消えます。</p></div>`}
 async function monSend(){const m=MQ;
- if(!String(m.a.trouble||'').trim()&&!Object.keys(m.marks).length){KS.err='「現在いちばん困っていること」か「気になる症状の場所」のどちらかを、ご記入ください。';monRender();const w=$('.warn');if(w)w.scrollIntoView({block:'center'});return}
+ if(m.kind==='事前'?!String(m.a.trouble||'').trim()&&!m.a.kega:!String(m.a.trouble||'').trim()&&!Object.keys(m.marks).length){KS.err=m.kind==='事前'?'「いちばん困っていること」か「ケガですか？」のどちらかを、お答えください。':'「現在いちばん困っていること」か「気になる症状の場所」のどちらかを、ご記入ください。';monRender();const w=$('.warn');if(w)w.scrollIntoView({block:'center'});return}
  KS.busy=true;KS.err='';monRender();
  try{await rpc('rsv_public_monshin_send',{p_code:CLINIC,p_tok:TOK,p:{a:m.a,marks:m.marks,p:m.p}});KS.done=true;dDrop();monRender();window.scrollTo(0,0)}
  catch(e){KS.busy=false;const c=e.code||'';
