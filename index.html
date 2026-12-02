@@ -1082,6 +1082,22 @@ table{font-size:13px}
 .sym-g{font-size:15px;font-weight:900;fill:#2a2420;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .sym-tools .sym-k{display:inline-block;min-width:18px;text-align:center;font-size:18px;color:var(--ink)}
 
+.fy-dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;margin:0}.fy-dl dt{color:var(--sub)}.fy-dl dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.fy-t{border-collapse:collapse;width:100%;min-width:480px;font-size:14px}.fy-t th,.fy-t td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}.fy-t th[scope=row],.fy-t thead th:first-child{text-align:left}.fy-t thead th{color:var(--sub);font-weight:500}.fy-t tr.fut{color:var(--sub)}
+
+.warn-t{color:var(--red)!important;border-color:var(--red)!important}
+.inq-l li.late{background:color-mix(in srgb,var(--red) 7%,transparent);border-radius:8px}
+.st2b{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.st2b.wait{color:var(--red);border-color:var(--red)}.st2b.talk{color:var(--g);border-color:var(--g)}
+.pace-b{position:relative;flex:0 0 140px;height:10px;margin:0;overflow:visible}.pace-b i{opacity:.45}.pace-b b{position:absolute;top:-4px;width:3px;height:18px;margin-left:-1px;background:var(--red);border-radius:2px}
+
+.plog{margin-top:6px}.plog summary{font-size:13px;color:var(--sub);cursor:pointer}.plog .fy-t{font-size:13px;min-width:520px}.plog .fy-t td,.plog .fy-t th{text-align:left}
+.pl-u{display:block;margin-top:2px}
+
+.rep-st{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0 0;counter-reset:rs}.rep-st li{counter-increment:rs;padding:4px 12px;border-radius:999px;border:1px solid var(--line);font-size:13.5px}.rep-st li::before{content:counter(rs) '. '}.rep-st li.on{background:var(--g);color:#fff;border-color:var(--g)}
+.rep-next-p{margin:6px 0 0}
+@media print{body.print-rep>*:not(#modal){display:none!important}body.print-rep #modal{position:static;background:none;padding:0}body.print-rep .dlg{box-shadow:none;max-height:none;width:100%;border-radius:0;overflow:visible;background:#fff}body.print-rep .dlg-h,body.print-rep .dlg-f{display:none}body.print-rep .dlg-b{overflow:visible;max-height:none;padding:0}body.print-rep .rep{page:tpA4;background:#fff;color:#2a2420}body.print-rep .rep textarea{border:0;resize:none;padding:0;background:none;color:inherit;font:inherit;height:auto}body.print-rep .rep-next .chip:not(:has(input:checked)){display:none}}
+
 
 body{background:#fbfaf7;font-size:17px}
 #app .ks{padding-bottom:40px}
@@ -1290,11 +1306,21 @@ async function shareBoot(tok){msg('読み込んでいます','少しお待ちく
  let r;try{r=await rpc('rsv_public_share',{p_code:CLINIC,p_tok:tok})}catch(e){msg('読み込めませんでした','通信のよい場所で、もう一度開いてください。');return}
  if(!r){msg('このリンクは使えません','お手数ですが、届いたメッセージのリンクをもう一度開いてください。');return}
  if(r.expired){msg('公開の期限が切れています','ご覧になりたいときは、院にお声がけください（'+telLink+'）。');return}
- const d=r.data||{};if(r.kind!=='tplan'||!d.tp){msg('このリンクは使えません','院にご連絡ください（'+telLink+'）。');return}
+ const d=r.data||{};if(r.kind==='report'){document.title='経過レポート｜ほさか整骨院';APP().innerHTML=`<div class="ks web-doc">${repWeb(d)}<p class="sub" style="margin:16px 0 0">ご不明な点は、次回のご来院のときにお気軽におたずねください。ほさか整骨院（${telLink}）</p><div class="ks-send noprint"><button type="button" class="btn" data-act="w-print">印刷する・PDFで保存する</button></div></div>`;return}
+ if(r.kind!=='tplan'||!d.tp){msg('このリンクは使えません','院にご連絡ください（'+telLink+'）。');return}
  document.title='治療計画書｜ほさか整骨院';
  APP().innerHTML=`<div class="ks web-doc">${tpDoc(d.tp,null,{web:true,name:d.name,marks:d.marks,menuName:d.menuName})}
  <p class="sub" style="margin:16px 0 0">ご不明な点は、次回のご来院のときにお気軽におたずねください。ほさか整骨院（${telLink}）</p>
  <div class="ks-send noprint"><button type="button" class="btn" data-act="w-print">印刷する・PDFで保存する</button></div></div>`}
+function nrsSpark(L){if(!L||L.length<2)return '';const W=560,H=150,x=i=>20+i*(W-40)/(L.length-1),y=v=>H-24-(Math.max(0,Math.min(10,v))/10)*(H-44);return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="痛みの強さの変化"><line x1="20" y1="${y(0)}" x2="${W-20}" y2="${y(0)}" stroke="#ddd"/><line x1="20" y1="${y(10)}" x2="${W-20}" y2="${y(10)}" stroke="#eee"/><polyline fill="none" stroke="#1f4f39" stroke-width="3" points="${L.map((p,i)=>x(i)+','+y(p[1])).join(' ')}"/>${L.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p[1])}" r="4" fill="#1f4f39"/>`).join('')}<text x="20" y="${H-4}" font-size="12" fill="#6b5f52">${md(L[0][0])}</text><text x="${W-20}" y="${H-4}" font-size="12" fill="#6b5f52" text-anchor="end">${md(L[L.length-1][0])}</text></svg>`}
+function repWeb(d){return `<article class="tpd"><header class="tpd-h"><img src="${LOGO}" alt="ほさか整骨院" width="150" height="46"><div><h2>経過レポート</h2><p>${h(d.name)} 様　${d.from?h(md(d.from)):''}〜${d.to?h(md(d.to)):''}　来院${h(d.visits)}回</p></div></header>
+ ${d.n0!=null?`<section><h3>痛みの強さの変化</h3><p class="tpd-goal">${h(d.n0)} → ${h(d.n1)}<span>（0＝痛みなし、10＝最悪）</span></p>${nrsSpark(d.nrs)}</section>`:''}
+ ${d.ps0!=null&&d.ps1!=null?`<section><h3>姿勢の点数</h3><p class="tpd-goal">${h(d.ps0)} → ${h(d.ps1)}<span>点</span></p></section>`:''}
+ ${d.goal?`<section><h3>治療計画</h3><p>目標：<b>${h(d.goal)}</b></p>${d.stage?`<p>いまは「<b>${h(d.stage)}</b>」の段階です${d.iv?'（'+h(d.iv)+'が目安です）':''}。</p>`:''}${d.stages&&d.stages.length?`<ol class="tpd-st">${d.stages.map(s=>`<li><div><b>${h(s)}</b>${s===d.stage?'<span>いまここ</span>':''}</div></li>`).join('')}</ol>`:''}</section>`:''}
+ ${d.goals&&d.goals.length?`<section><h3>目標</h3><ul>${d.goals.map(g=>`<li>${g.done?'達成：':'目標：'}${h(g.t)}</li>`).join('')}</ul></section>`:''}
+ ${d.ex?`<section><h3>自主トレ</h3><p>この2週間で <b>${h(d.ex.rate)}%</b> の日に実施できています。続けている運動：${d.ex.names.map(h).join('、')}</p></section>`:''}
+ ${d.next?`<section><h3>これからの進め方</h3><p><b>${h(d.next)}</b></p></section>`:''}
+ ${d.msg?`<section class="tpd-key"><h3>院長より</h3><p>${h(d.msg)}</p></section>`:''}</article>`}
 function homeRender(){APP().innerHTML=`<div class="ks">${head()}<div class="ks-done"><div><b>ほさか整骨院</b><p>患者さん用のページです。<br>院からお送りしたリンクから開いてください。</p><p><a href="https://hosaka-seikotsuin.com/">ほさか整骨院のホームページへ</a></p></div></div></div>`}
 function boot(){const hs=decodeURIComponent(location.hash.slice(1));if(/^m-[0-9a-z]{20,40}$/.test(hs))monBoot(hs.slice(2));else if(/^k-[0-9a-z]{20,40}$/.test(hs))shareBoot(hs.slice(2));else homeRender()}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
