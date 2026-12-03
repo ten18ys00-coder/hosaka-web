@@ -1123,6 +1123,60 @@ table{font-size:13px}
 .apb{background:var(--paper);border-radius:10px;padding:10px 14px}.apb-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .gait-s{margin-top:12px;padding-top:10px;border-top:1px dotted var(--line);font-size:15px;line-height:1.7}
 
+/* 回復の工程表：週ごとの矢印 */
+.rcv-tl.ar .rcv-tr{height:30px;background:repeating-linear-gradient(90deg,var(--line2,#eee) 0 1px,transparent 1px calc(100% / var(--n)));border-radius:0}
+.rcv-tl.ar .rcv-ar{position:absolute;bottom:7px;height:3px;border-radius:2px;background:currentColor;color:var(--g)}
+.rcv-tl.ar .rcv-ar::after{content:'';position:absolute;right:-2px;top:50%;transform:translateY(-50%);border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.rcv-tl.ar .rcv-ar em{position:absolute;left:0;bottom:5px;font-style:normal;font-size:11.5px;line-height:1.2;color:var(--ink);white-space:nowrap}
+.rcv-tl.ar .rcv-ar.s1{color:color-mix(in srgb,var(--g) 50%,#fff)}.rcv-tl.ar .rcv-ar.s2{color:color-mix(in srgb,var(--g) 72%,#fff)}.rcv-tl.ar .rcv-ar.s3{color:var(--g)}.rcv-tl.ar .rcv-ar.s4,.rcv-tl.ar .rcv-ar.s5,.rcv-tl.ar .rcv-ar.s6{color:var(--gold)}
+.rcv-tl.ar .rcv-ar.on{height:5px;bottom:6px}.rcv-tl.ar .rcv-ar.on em{font-weight:700}
+.rcv-tl.ar{padding-top:16px}.rcv-tl.ar .rcv-now{top:-2px;bottom:-2px}.rcv-tl.ar .rcv-now i{top:-38px}.rcv-tl.ar .rcv-wk span.last{transform:translateX(-100%)}
+.rcv-tl.ar .rcv-hd{font-size:12px;font-weight:700;color:var(--sub)}
+.rcv-tl.big{grid-template-columns:minmax(9em,13em) minmax(0,1fr);border:1px solid #b9b0a3;border-radius:8px;padding:8px 12px 10px;gap:4px 12px;font-size:14px}
+.rcv-tl.big .rcv-tr{height:36px}.rcv-tl.big .rcv-ar{bottom:8px}.rcv-tl.big .rcv-ar em{font-size:12.5px;bottom:6px}
+.rcv-tl.big .rcv-sl{font-size:14px}.rcv-tl.big .rcv-wk span{font-size:12px;font-weight:700;color:var(--ink)}
+.rcv-sheet2{font-size:14px;-webkit-print-color-adjust:exact;print-color-adjust:exact;color:var(--ink)}
+.rcv-pg{display:grid;gap:10px;align-content:start}.rcv-p2{margin-top:28px;padding-top:20px;border-top:2px dashed var(--line)}
+.rcv-hdr{display:flex;align-items:center;gap:14px;border-bottom:2px solid var(--g);padding-bottom:6px}.rcv-hdr img{height:36px;width:auto}
+.rcv-who{margin:0;text-align:right;font-size:14px}.rcv-ul{display:inline-block;min-width:9em;border-bottom:1px solid var(--ink);height:1.1em;vertical-align:-2px}.rcv-ul.s{min-width:2.6em;margin:0 2px}
+.rcv-h{margin:4px 0 0;font-family:var(--mincho);font-size:25px;color:var(--g);line-height:1.35}.rcv-h small{display:block;font-family:inherit;font-size:15px;color:var(--sub);font-weight:400}
+.rcv-lead{margin:0;font-size:13.5px;color:var(--sub)}
+.rcv-ph{width:100%;min-width:640px;border-collapse:collapse;table-layout:fixed}
+.rcv-ph th,.rcv-ph td{border:1px solid #b9b0a3;padding:7px 9px;text-align:left;vertical-align:top;line-height:1.55}
+.rcv-ph thead th{background:var(--paper);font-size:15px}.rcv-ph thead th small{display:block;font-weight:400;font-size:12px;color:var(--sub)}
+.rcv-ph th[scope=row]{width:10.5em;background:var(--paper);font-size:13.5px;vertical-align:middle}
+.rcv-ph th:first-child{width:10.5em}
+.rcv-ph .ph-ar td{padding:6px 14px}.rcv-ph .ph-ar span{display:block;height:3px;border-radius:2px;position:relative;background:currentColor;color:var(--g)}
+.rcv-ph .ph-ar span::after{content:'';position:absolute;right:-2px;top:50%;transform:translateY(-50%);border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.rcv-ph .ph-ar .s1{color:color-mix(in srgb,var(--g) 50%,#fff)}.rcv-ph .ph-ar .s2{color:color-mix(in srgb,var(--g) 72%,#fff)}.rcv-ph .ph-ar .s3{color:var(--g)}.rcv-ph .ph-ar .s4,.rcv-ph .ph-ar .s5,.rcv-ph .ph-ar .s6{color:var(--gold)}
+.rcv-ph .on{background:var(--goldtint)}.rcv-ph thead th.on{box-shadow:inset 0 -3px 0 var(--gold)}.rcv-ph td.sm{font-size:12.5px;color:var(--sub)}
+.rcv-note{margin:2px 0 0;font-weight:700;font-size:14.5px;line-height:1.6}
+.rcv-fill{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}.rcv-fill p{margin:0}.rcv-fill .grow .rcv-ul{min-width:16em}
+.rcv-mine2{margin:0;font-size:13.5px}
+.rcv-2c{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rcv-2c>div,.rcv-inn{border:1px solid #b9b0a3;border-radius:8px;overflow:hidden}
+.rcv-2c h3,.rcv-inn h3{margin:0;padding:6px 12px;font-size:14.5px;color:#fff;background:var(--g)}.rcv-ng h3{background:#7a5a2e}
+.rcv-2c ul,.rcv-inn ul{margin:6px 0 8px;padding:0 12px 0 2em;line-height:1.6}
+.rcv-inn{display:grid;grid-template-columns:12em minmax(0,1fr);align-items:stretch}.rcv-inn h3{display:flex;align-items:center}
+.rcv-foot{margin:0;font-size:12px;color:var(--sub)}
+.rm-x{display:grid;gap:10px}.rm-rows{display:grid;gap:6px}.rm-row{display:grid;grid-template-columns:minmax(0,1.3fr) 4.2em 4.2em minmax(0,1.5fr) 36px;gap:6px;align-items:center}.rm-row input{min-height:38px;padding:0 8px}
+@media (max-width:640px){.rcv-2c,.rcv-inn{grid-template-columns:1fr}.rcv-tl.big{grid-template-columns:7em minmax(0,1fr)}.rm-row{grid-template-columns:1fr 3.6em 3.6em;}.rm-row input[id^=rm-rt]{grid-column:1/3}}
+@media print{body.print-rcv .dlg-b{overflow:visible!important;max-height:none!important;padding:0!important}body.print-rcv .rcv-p2{break-before:page;margin-top:0;padding-top:0;border-top:0}body.print-rcv.print-rcv1 .rcv-p2{display:none}body.print-rcv .rcv-sheet2{font-size:12.5px}body.print-rcv .rcv-ph{min-width:0}body.print-rcv .scroll{overflow:visible}body.print-rcv .rcv-2c{grid-template-columns:1fr 1fr}body.print-rcv .rcv-inn{grid-template-columns:12em 1fr}body.print-rcv .rcv-p1{gap:14px}body.print-rcv .rcv-p1 .rcv-ph th,body.print-rcv .rcv-p1 .rcv-ph td{font-size:13.5px;padding:10px}body.print-rcv .rcv-p1 .rcv-ph td.sm{font-size:12.5px}body.print-rcv .rcv-p1 .rcv-h{font-size:28px}body.print-rcv .rcv-p1 .rcv-note{font-size:15px}body.print-rcv .rcv-p1 .rcv-fill{font-size:14px;margin-top:6px;gap:8px 30px}body.print-rcv .rcv-p1 .rcv-fill .grow .rcv-ul{min-width:24em}}
+
+.gf-l{list-style:none;margin:0;padding:0;display:grid;gap:10px}.gf{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.gf-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.gf-steps{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gf-st{font-size:12.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}.gf-st.done{color:var(--g);border-color:var(--g)}.gf-st.due{color:#fff;background:var(--gold);border-color:var(--gold);font-weight:700}
+.gf-in{margin-top:6px;min-height:38px}.gf-h .gf-in{flex:1 1 220px;margin-top:0}.gf-set{margin-top:6px}.gf-set summary{cursor:pointer;font-size:13px;color:var(--sub)}
+.pel-b{margin-top:14px;padding-top:10px;border-top:1px dotted var(--line)}.pel-t{margin-top:6px}.pel-t th{text-align:left;font-weight:700;width:9em}.pel-t td{vertical-align:middle}
+.ms-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 12px}.ms-g{margin-bottom:12px}.ms-t th[scope=row]{text-align:left;font-weight:700}
+.ms-t td.up,.ms-sp.up{color:var(--g)}.ms-t td.dn,.ms-sp.dn{color:var(--red)}.ms-sp{color:var(--sub);width:104px}.spk{display:block}
+.ms-f{border:1px solid var(--line);border-radius:10px;padding:8px 12px}.ms-f summary{cursor:pointer}.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px 12px;margin-top:8px}
+.rep-ms{border-collapse:collapse;width:100%}.rep-ms th,.rep-ms td{padding:4px 8px;border-bottom:1px dotted #d8d1c6;text-align:left;font-size:14px}
+.tp-prev{border-left:4px solid var(--gold);background:var(--paper);padding:8px 12px;border-radius:0 8px 8px 0;margin-top:10px}
+.tp-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.wms{list-style:none;margin:0;padding:0}.wms li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #d8d1c6;padding:6px 0}
+.adm-brand b{letter-spacing:.08em}
+
 
 body{background:#fbfaf7;font-size:17px}
 #app .ks{padding-bottom:40px}
@@ -1338,9 +1392,12 @@ async function shareBoot(tok){msg('読み込んでいます','少しお待ちく
  <p class="sub" style="margin:16px 0 0">ご不明な点は、次回のご来院のときにお気軽におたずねください。ほさか整骨院（${telLink}）</p>
  <div class="ks-send noprint"><button type="button" class="btn" data-act="w-print">印刷する・PDFで保存する</button></div></div>`}
 function nrsSpark(L){if(!L||L.length<2)return '';const W=560,H=150,x=i=>20+i*(W-40)/(L.length-1),y=v=>H-24-(Math.max(0,Math.min(10,v))/10)*(H-44);return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto" role="img" aria-label="痛みの強さの変化"><line x1="20" y1="${y(0)}" x2="${W-20}" y2="${y(0)}" stroke="#ddd"/><line x1="20" y1="${y(10)}" x2="${W-20}" y2="${y(10)}" stroke="#eee"/><polyline fill="none" stroke="#1f4f39" stroke-width="3" points="${L.map((p,i)=>x(i)+','+y(p[1])).join(' ')}"/>${L.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p[1])}" r="4" fill="#1f4f39"/>`).join('')}<text x="20" y="${H-4}" font-size="12" fill="#6b5f52">${md(L[0][0])}</text><text x="${W-20}" y="${H-4}" font-size="12" fill="#6b5f52" text-anchor="end">${md(L[L.length-1][0])}</text></svg>`}
+const pat=v=>(v>=0?'前傾 ':'後傾 ')+Math.abs(Math.round(v*10)/10)+'°';
 function repWeb(d){return `<article class="tpd"><header class="tpd-h"><img src="${LOGO}" alt="ほさか整骨院" width="150" height="46"><div><h2>経過レポート</h2><p>${h(d.name)} 様　${d.from?h(md(d.from)):''}〜${d.to?h(md(d.to)):''}　来院${h(d.visits)}回</p></div></header>
  ${d.n0!=null?`<section><h3>痛みの強さの変化</h3><p class="tpd-goal">${h(d.n0)} → ${h(d.n1)}<span>（0＝痛みなし、10＝最悪）</span></p>${nrsSpark(d.nrs)}</section>`:''}
  ${d.ps0!=null&&d.ps1!=null?`<section><h3>姿勢の点数</h3><p class="tpd-goal">${h(d.ps0)} → ${h(d.ps1)}<span>点</span></p></section>`:''}
+ ${d.pa1!=null?`<section><h3>骨盤の傾き（前傾・後傾）</h3><p class="tpd-goal">${d.pa0!=null?h(pat(d.pa0))+' → ':''}${h(pat(d.pa1))}<span>（目安 前傾5〜15°）</span></p></section>`:''}
+ ${(d.meas||[]).length?`<section><h3>測定の変化</h3><ul class="wms">${d.meas.map(m=>`<li><span>${h(m.n)}</span><b>${h(m.a)} → ${h(m.b)}${m.u?' '+h(m.u):''}</b></li>`).join('')}</ul></section>`:''}
  ${d.g1!=null?`<section><h3>歩き方の点数</h3><p class="tpd-goal">${d.g0!=null?h(d.g0)+' → ':''}${h(d.g1)}<span>点（歩行分析）</span></p></section>`:''}
  ${d.goal?`<section><h3>治療計画</h3><p>目標：<b>${h(d.goal)}</b></p>${d.stage?`<p>いまは「<b>${h(d.stage)}</b>」の段階です${d.iv?'（'+h(d.iv)+'が目安です）':''}。</p>`:''}${d.stages&&d.stages.length?`<ol class="tpd-st">${d.stages.map(s=>`<li><div><b>${h(s)}</b>${s===d.stage?'<span>いまここ</span>':''}</div></li>`).join('')}</ol>`:''}</section>`:''}
  ${d.goals&&d.goals.length?`<section><h3>目標</h3><ul>${d.goals.map(g=>`<li>${g.done?'達成：':'目標：'}${h(g.t)}</li>`).join('')}</ul></section>`:''}
