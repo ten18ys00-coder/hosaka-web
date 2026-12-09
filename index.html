@@ -1177,12 +1177,110 @@ table{font-size:13px}
 .wms{list-style:none;margin:0;padding:0}.wms li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dotted #d8d1c6;padding:6px 0}
 .adm-brand b{letter-spacing:.08em}
 
+.iv-cat{display:inline-block;font-size:11.5px;font-weight:700;padding:0 8px;border-radius:999px;margin-left:6px;vertical-align:2px;white-space:nowrap}.iv-cat.g{background:var(--goldtint);color:var(--gold)}.iv-cat.c{background:var(--gtint);color:var(--g)}
+.iv-t td,.iv-t th{vertical-align:middle}.iv-t th[scope=row]{text-align:left;font-weight:400}.iv-t .lk{font-weight:700;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.iv-t tr.iv-need th[scope=row]{box-shadow:inset 3px 0 0 var(--gold);padding-left:10px}
+.iv-qn{width:84px;text-align:right}.iv-nw{white-space:nowrap}
+.iv-acts{white-space:nowrap;display:inline-flex;gap:6px;align-items:center}
+.iv-t.stack th[scope=row]{font-weight:400}
+@media (max-width:600px){.iv-t.stack tr{padding-inline:4px}.iv-t.stack th[scope=row]{padding:2px 0 4px;box-shadow:none;order:-1}.iv-t.stack tr.iv-need{box-shadow:inset 3px 0 0 var(--gold);padding-left:10px}.iv-t.stack td.iv-act-c{justify-content:flex-end}.iv-t.stack td.iv-act-c::before{display:none}.iv-t.stack tfoot tr{display:flex;justify-content:space-between}.iv-t.stack tfoot th{border:0}.iv-t.stack tfoot td::before{display:none}.iv-mt.stack th[scope=row]{font-weight:700}.iv-pd-h{flex-direction:column}.iv-pd-h .r{text-align:left}}
+.iv-ng{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}.iv-ng-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.iv-pl{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}.iv-p{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.iv-p.late{border-color:var(--gold)}.iv-p-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.iv-p-b{margin:4px 0 6px;font-size:14px;color:var(--sub)}
+.iv-st{font-size:12.5px;font-weight:700;padding:1px 9px;border-radius:999px;border:1px solid var(--line);color:var(--sub)}.iv-st.ordered,.iv-st.part{border-color:var(--gold);color:var(--gold)}.iv-st.done{border-color:var(--g);color:var(--g)}.iv-st.draft{border-style:dashed}
+.iv-h4{margin:12px 0 8px;font-size:15px}.iv-ol{margin:6px 0 0;padding-left:1.4em;color:var(--ink)}
+.iv-sl{list-style:none;margin:0 0 10px;padding:0}.iv-sl li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px dotted var(--line);padding:8px 0}.iv-sl li>div{display:grid;gap:2px}
+.iv-off{margin:10px 0}.iv-off summary{cursor:pointer;font-size:14px;color:var(--sub)}
+.iv-k{display:flex;flex-wrap:wrap;gap:4px 16px}
+.iv-txt{white-space:pre-wrap;background:var(--paper);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;margin:0}
+.iv-hist{list-style:none;margin:6px 0 0;padding:0;font-size:14px}.iv-hist li{display:flex;gap:10px;align-items:center;border-bottom:1px dotted var(--line);padding:3px 0}.iv-hd{width:5.5em;color:var(--sub)}.iv-hist .iv-xs{width:40px;height:34px;font-size:18px;flex:0 0 40px}.iv-hist .iv-xs small{font-size:11px;color:var(--red)}
+.iv-pdoc{display:none}.iv-pdoc.show{display:block;border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff}
+.iv-pdoc h2{text-align:center;letter-spacing:.4em;margin:0 0 12px;font-size:22px}.iv-pd-h{display:flex;justify-content:space-between;gap:20px;margin-bottom:8px}.iv-pd-h p{margin:0 0 4px}.iv-pd-h .r{text-align:right;font-size:14px}.iv-to{font-size:18px;font-weight:700;border-bottom:1px solid #333;padding-bottom:4px;margin-bottom:8px!important}
+.iv-pt{border-collapse:collapse;width:100%;margin:8px 0}.iv-pt th,.iv-pt td{border:1px solid #999;padding:6px 8px;font-size:14px;text-align:left}.iv-pt .r{text-align:right}.iv-pt td.blank{min-width:110px}
+@media print{body.print-iv>*:not(#modal){display:none!important}body.print-iv #modal{position:static;background:none;padding:0}body.print-iv .dlg{box-shadow:none;max-height:none;width:100%;border-radius:0;overflow:visible;background:#fff}body.print-iv .dlg-h,body.print-iv .dlg-f,body.print-iv .no-print{display:none!important}body.print-iv .dlg-b{overflow:visible!important;max-height:none!important;padding:0!important}body.print-iv .iv-pdoc{display:block!important;border:0;padding:0}@page{size:A4 portrait;margin:14mm}}
+
+.sq-who{margin:0;font-size:16px}
+.sq-ratio{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.sq-ratio .lbl{margin:0}.sq-ratio select{width:auto;min-width:220px}
+.sq-prev{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;font-size:14px}.sq-prev select{width:auto}
+.sq-addf{border:1px dashed var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;margin:10px 0}
+#sq-addw{margin:10px 0}
+.sq-res{border:2px solid var(--g);border-radius:12px;padding:14px 16px;background:var(--gtint)}
+.sq-h{margin:0 0 10px;font-size:16px}
+.sq-g+.sq-g{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.sq-gh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.sq-cap{margin:0 0 4px;font-size:13px;color:var(--sub)}
+.sq-cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid #9a9a9a;background:#fff;border-radius:6px;overflow:hidden}
+.sq-c{display:grid;grid-template-rows:auto 1fr;border-right:1px solid #c8c8c8;text-align:center}.sq-c:last-child{border-right:0}
+.sq-c .l{font-size:11px;line-height:1.35;padding:4px 3px;background:var(--paper);border-bottom:1px solid #c8c8c8;color:var(--sub);display:flex;align-items:center;justify-content:center;height:4.9em;overflow:hidden}
+.sq-c b{font-size:18px;padding:8px 2px;font-variant-numeric:tabular-nums;align-self:center}.sq-c.t b{color:var(--g)}
+.sq-sum{display:grid;gap:4px;margin-top:10px}.sq-sum>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line);padding:3px 0}.sq-sum>div.big{font-size:18px}.sq-sum b{font-variant-numeric:tabular-nums}
+.sq-det{margin-top:8px}.sq-det summary{cursor:pointer;font-size:14px;color:var(--sub)}
+.sq-mon{display:grid;gap:2px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.sq-dk{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:flex-end;margin:6px 0;font-size:14px}
+.sq-go{margin:6px 0}
+.sq-bk{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+@media(max-width:600px){.sq-cols{grid-template-columns:repeat(4,minmax(0,1fr))}.sq-c:nth-child(4n){border-right:0}.sq-c:nth-child(-n+4){border-bottom:1px solid #c8c8c8}.sq-res{padding:12px}}
+
+.lt-w{margin-top:6px}
+.lt-p{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;display:grid;gap:8px}
+.lt-h{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.lt-h .lbl{margin:0}.lt-h select{width:auto;min-width:160px}
+.lt-l{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:300px;overflow:auto}
+.lt-i{display:block;width:100%;text-align:left;font:inherit;font-size:14px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer;min-height:44px}
+.lt-i:hover{border-color:var(--g)}.lt-i:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.lt-tag{display:inline-block;font-size:11.5px;font-weight:700;padding:0 8px;margin-right:6px;border-radius:999px;background:var(--gtint);color:var(--g);vertical-align:1px}
+.sq-lr{margin-top:10px;display:grid;gap:4px}.sq-lr .lbl{margin:0}
+
+.dk-mq{margin:6px 0 0;padding:8px 10px;border-left:3px solid var(--g);background:var(--gtint);border-radius:0 8px 8px 0;font-size:14px;display:grid;gap:2px}
+
+.ln-k{flex-wrap:wrap}.ln-n{display:inline-block;min-width:1.5em;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;line-height:1.6}
+.ln-c{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px;background:#fff}.ln-c.ln-isnew{border-left:4px solid var(--g)}.ln-c.imp{border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
+.ln-c h4{margin:4px 0 6px;font-size:16px;line-height:1.5}.ln-c p{margin:0 0 6px;line-height:1.7}.ln-pt{background:var(--paper);border-radius:8px;padding:6px 10px}
+.ln-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px}
+.ln-new{font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;background:var(--g);color:#fff}.ln-imp{font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;background:var(--goldtint);color:var(--gold)}
+.ln-eff{font-size:13px}.ln-src{font-size:12px;font-weight:700;color:var(--g)}.ln-tg{font-size:12px;padding:0 8px;border-radius:999px;background:var(--gtint);color:var(--g)}
+.ln-ok{font-size:14px;font-weight:700;color:var(--g)}
+.ln-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.ln-tag{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}.ln-tag.on{background:var(--g);border-color:var(--g);color:#fff}.ln-tag:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.ln-ch{margin:6px 0}
+.ln-lb{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--sub)}.ln-k0{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;opacity:.8}.ln-tag.zero{color:var(--sub);border-style:dashed}
+.ln-ev{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 6px}.ln-lv{font-size:12px;font-weight:700;padding:0 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.ln-lv.lv-A,.ln-lv.lv-B{border-color:var(--g);color:var(--g)}
+.ln-res{font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;background:var(--paper);color:var(--ink)}.ln-cau{font-size:14px;border-left:3px solid var(--gold);padding:2px 10px;margin:6px 0}
+
+.xm-dlg .dlg-b{max-height:72vh;overflow:auto}
+.xm-g{border-top:1px solid var(--line);padding-top:8px}.xm-sub h5{margin:10px 0 4px;font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xm-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line)}.xm-r.abn{box-shadow:inset 3px 0 0 var(--gold);padding-left:8px}
+.xm-n b{font-size:15px}.xm-n .sub{font-size:13px}.xm-n .lk{font-size:13px;text-decoration:underline;margin-left:6px}.xm-n .xm-rm{color:var(--sub)}
+.xm-how{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:var(--paper);font-size:14px;line-height:1.7}.xm-how p{margin:0 0 4px}
+.xm-v{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.xm-pn,.xm-num{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.xm-num{flex-wrap:nowrap}.xm-sd{font-size:13px;font-weight:700;min-width:1.6em;color:var(--sub)}
+.xm-b{font:inherit;font-size:14px;min-height:36px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.xm-b.on{background:var(--g);border-color:var(--g);color:#fff}.xm-b.on.bad{background:var(--gold);border-color:var(--gold)}.xm-b:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.xm-num input{width:6.5em}.xm-num select{max-width:16em}.xm-memo{width:14em;font-size:14px;min-height:36px;padding:4px 10px}
+.xm-hits{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}.xm-flag ul{margin:6px 0 0;padding-left:1.2em}
+.xm-t tr.xm-abn th{box-shadow:inset 3px 0 0 var(--gold)}.xm-t td.up{color:var(--g);font-weight:700}.xm-t td.dn{color:var(--red);font-weight:700}
+@media (max-width:600px){.xm-r{grid-template-columns:1fr}.xm-v{align-items:stretch}.xm-memo{width:100%}}
+
+.rel27 .tv{margin-top:10px}.rel27 .tv summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.prc-d{border:0;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:4px 14px}.prc-d legend{width:100%;margin-bottom:4px}.prc-d .chk{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-size:14px}
+.prc-g{border-top:1px solid var(--line);padding:10px 0}.prc-g h4{margin:0 0 6px;font-size:15px;line-height:1.5}.prc-t th{font-weight:400;width:45%}.prc-t td.r{white-space:nowrap}
+.prc-b{display:inline-block;font-size:12px;font-weight:700;padding:0 8px;border-radius:999px;background:var(--paper);color:var(--ink)}.prc-b.d-B{background:var(--goldtint);color:var(--gold)}.prc-b.d-C1{background:var(--gtint);color:var(--g)}.prc-b.d-C2{background:var(--goldtint);color:var(--ink)}
+.xm-need{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 14px;background:#fff}.xm-nh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.xm-nl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}.xm-nl li{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px dashed var(--line)}.xm-nl li.no{box-shadow:inset 3px 0 0 var(--gold);padding-left:8px}.xm-nl li.old{box-shadow:inset 3px 0 0 var(--line);padding-left:8px}
+.xm-nm{display:inline-block;width:1.2em;font-weight:700;color:var(--g)}.xm-nl li.no .xm-nm,.xm-nl li.old .xm-nm{color:var(--gold)}
+.ntl .tv{margin-top:12px}.ntl .tv summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}.ntl-step{margin:8px 0 0;padding-left:1.4em;line-height:1.8}.ntl-step li{margin-bottom:6px}.ntl code{font-size:13px;background:var(--paper);padding:0 6px;border-radius:4px}
+.ntl-code{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.ntl-cv{margin:8px 0 0;font-size:24px;font-weight:700;letter-spacing:.06em;user-select:all}
+.ok-t{font-size:13px;font-weight:700;color:var(--g)}.warn-t{font-size:13px;font-weight:700;color:var(--gold)}
+
 
 body{background:#fbfaf7;font-size:17px}
 #app .ks{padding-bottom:40px}
 .web-doc{max-width:860px}
 .web-doc .tpd{border:1px solid #e5e0d8;border-radius:10px;padding:18px}
 a{color:var(--g)}
+.bk .s-body{max-width:860px;margin:0 auto}
+.bk-soon{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px;max-width:640px;margin:8px auto}
+.bk-soon p{line-height:1.9}
+.bk-prev{display:inline-block;margin:8px 0 0;padding:4px 12px;border-radius:999px;background:var(--goldtint,#f6efdc);font-size:14px;font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+fieldset.fld{border:0;padding:0;margin:0}
+fieldset.fld legend{padding:0}
 @media print{body{background:#fff}.noprint{display:none!important}.web-doc .tpd{border:0;padding:0}.web-doc>.sub{display:none}@page{size:A4 portrait;margin:12mm}}
 
 </style>
@@ -1312,7 +1410,7 @@ const tpVisits=t=>(t.stages||[]).reduce((s,x)=>s+(Number(x.iv)?Math.ceil((Number
 function tpDoc(t,p,opt){const o=opt||{},nm=o.name||(p?p.name:''),r=p&&S.records.find(x=>x.pid===p.id&&x.date===t.date),mk=o.marks||(r&&r.marks)||null,E=t.ex||{},L=(l,v)=>v?`<div class="tpd-r"><b>${l}</b><p>${h(v)}</p></div>`:'',mm=t.menu&&M(t.menu)?pubName(M(t.menu)):(o.menuName||'');
  return `<article class="tpd"><header class="tpd-h"><img src="${LOGO}" alt="ほさか整骨院" width="150" height="46"><div><h2>治療計画書</h2><p>${h(nm)} 様　${h(t.date?wa(t.date):'')}</p></div></header>
  <section><h3>いまの状態</h3>${L('いちばん困っていること',t.cc)}${L('できなくなっていること・我慢していること',t.loss)}${t.nrs!==''&&t.nrs!=null?`<div class="tpd-r"><b>いまの痛み</b><p>${h(t.nrs)} / 10</p></div>`:''}</section>
- <section><h3>検査の結果</h3><div class="tpd-ex${mk&&Object.keys(mk).length?' wb':''}"><div>${L('姿勢診断',E.posture)}${L('視診',E.view)}${L('触診',E.touch)}${L('動きの検査',E.rom)}${L('エコー',E.echo)}</div>${mk&&Object.keys(mk).length?`<div class="tpd-body">${bodySVG(mk,false,[])}</div>`:''}</div></section>
+ <section><h3>検査の結果</h3><div class="tpd-ex${mk&&Object.keys(mk).length?' wb':''}"><div>${L('姿勢診断',E.posture)}${L('視診',E.view)}${L('触診',E.touch)}${L('動きの検査',E.rom)}${L('エコー',E.echo)}${L('検査項目',E.tests)}</div>${mk&&Object.keys(mk).length?`<div class="tpd-body">${bodySVG(mk,false,[])}</div>`:''}</div></section>
  <section class="tpd-key"><h3>痛みの原因の考え</h3><p>${h(t.cause||'')}</p></section>
  <section><h3>目標</h3><p class="tpd-goal">${h(t.goal||'')}${t.goalDue?`<span>（${h(md(t.goalDue))}までに）</span>`:''}</p></section>
  <section><h3>施術の進め方と通院の目安</h3><ol class="tpd-st">${(t.stages||[]).map(s=>`<li><div><b>${h(s.name)}</b><span>${h(s.weeks)}週間・${h(ivTxt(s.iv))}</span></div>${s.detail?`<p>${h(s.detail)}</p>`:''}</li>`).join('')}</ol>
@@ -1406,7 +1504,7 @@ function repWeb(d){return `<article class="tpd"><header class="tpd-h"><img src="
  ${d.next?`<section><h3>これからの進め方</h3><p><b>${h(d.next)}</b></p></section>`:''}
  ${d.msg?`<section class="tpd-key"><h3>院長より</h3><p>${h(d.msg)}</p></section>`:''}</article>`}
 function homeRender(){APP().innerHTML=`<div class="ks">${head()}<div class="ks-done"><div><b>ほさか整骨院</b><p>患者さん用のページです。<br>院からお送りしたリンクから開いてください。</p><p><a href="https://hosaka-seikotsuin.com/">ほさか整骨院のホームページへ</a></p></div></div></div>`}
-function boot(){const hs=decodeURIComponent(location.hash.slice(1));if(/^m-[0-9a-z]{20,40}$/.test(hs))monBoot(hs.slice(2));else if(/^k-[0-9a-z]{20,40}$/.test(hs))shareBoot(hs.slice(2));else homeRender()}
+function boot(){const hs=decodeURIComponent(location.hash.slice(1));if(/^m-[0-9a-z]{20,40}$/.test(hs))monBoot(hs.slice(2));else if(/^k-[0-9a-z]{20,40}$/.test(hs))shareBoot(hs.slice(2));else if(hs==='yoyaku-preview')bkBoot(true);else bkBoot(false)}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const act=a.dataset.act;
  if(act==='mq-pen'){MP=a.dataset.p;document.querySelectorAll('[data-act=mq-pen]').forEach(x=>x.classList.toggle('on',x.dataset.p===MP));return}
  if(act==='mq-bd'&&MQ){KS.err='';const r=a.dataset.r;if(MP==='erase'||MQ.marks[r]===MP)delete MQ.marks[r];else MQ.marks[r]=MP;$('#mq-bd').innerHTML=bodySVG(MQ.marks,true,[]).replaceAll('data-act="bd"','data-act="mq-bd"');$('#mq-bdsum').innerHTML=marksText(MQ.marks)||'場所を押してください。';dSave();return}
@@ -1416,6 +1514,151 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(!MQ||!d)return;
  if(d.mq!=null){const a=new Set(MQ.a[d.mq]||[]);if(t.checked)a.add(t.value);else a.delete(t.value);MQ.a[d.mq]=[...a]}
  else if(d.mq1!=null)MQ.a[d.mq1]=t.value;else if(d.mqt!=null)MQ.a[d.mqt]=t.value;else if(d.mqp!=null)MQ.p[d.mqp]=t.value;else return;dSave()});
+
+/* ========= ネット予約（患者さん用・公開ページ） =========
+   データは rsv_public_site（メニュー・空き時間・受付の設定）から読み、rsv_public_book で仮予約を申し込む。
+   院内のデータ（患者さんの一覧など）は使わない。受付開始前は案内だけ（#yoyaku-preview は確認用で申し込みはできない）。 */
+const BK_LINE='https://lin.ee/VLrHaFw';
+const BK_SYMS=['腰の痛み','首・肩のこり','頭痛','膝・足首の痛み','ケガ（捻挫・打撲・骨折など）','交通事故','自律神経・からだの不調','姿勢が気になる','その他'];
+const BK_SINCE=['今日・昨日','1週間以内','1か月以内','半年以内','半年以上前'];
+const BK_PUBN={r7:'ケガの施術（続き）',r9:'交通事故のお怪我の施術（続き）',r10:'お仕事中・通勤中のケガの施術（続き）'};
+const BK_PUBTAG={r7:'保険',r9:'交通事故',r10:'労災'};
+const BK_ERR={slot_taken:'選んだ日時が、ちょうど埋まってしまいました。お手数ですが、もう一度日時を選んでください。',slot_not_offered:'選んだ日時が、ネットで受け付けられなくなりました。お手数ですが、もう一度日時を選んでください。',need_first:'院の記録と一致しなかったか、前回から期間があいているため、「初めての方」からのご予約になります。お名前・電話番号が院に登録しているものと同じか、もう一度確かめてください。',too_many:'ネットでのお申し込みが続いたため、これ以上受け付けられません。お手数ですが、お電話かLINEでご連絡ください。',net_blocked:'ネットでのご予約をお受けできません。お手数ですが、お電話でご連絡ください。',not_open:'ネット予約の受付開始前です。',bad_menu:'選んだメニューが、ネットで受け付けられなくなりました。最初からやり直してください。',bad_input:'入力の内容を確かめてください。'};
+let BK=null;
+const bkJst=()=>new Date(Date.now()+9*3600e3).toISOString();
+const bkNet=()=>{const n=(BK.data&&BK.data.net)||{};return {start:n.start||'2027-01-01',first:n.firstDay||'2027-01-06'}};
+const bkOpen=()=>bkJst().slice(0,10)>=bkNet().start;
+const bkSet=()=>(BK.data&&BK.data.site)||{};
+const bkMax=()=>Math.min(3,Math.max(1,Number(bkSet().maxPicks)||3));
+const bkLineP=()=>Number(bkSet().linePrice)||8000;
+const bkMenus=()=>((BK.data&&BK.data.menus)||[]);
+const bkM=id=>bkMenus().find(m=>m.id===id)||null;
+const bkName=m=>m?(BK_PUBN[m.id]||m.name):'';
+const bkKind=m=>!m?'':m.kind==='first'?(m.ins?'i':'c'):m.both?'i':'r'+(Number(m.dur)||30);
+const bkJD=d=>{const [y,mo,da]=d.split('-').map(Number);return `${y}年${mo}月${da}日（${WD[new Date(Date.UTC(y,mo-1,da)).getUTCDay()]}）`};
+function bkSlots(m){const S2=(BK.data&&BK.data.slots)||{},k=bkKind(m),f=bkNet().first,t0=bkJst().slice(0,10);
+ return Object.keys(S2).filter(d=>d>=f&&d>t0).sort().map(d=>({d,ts:((S2[d]||{})[k]||[]).map(Number).sort((a,b)=>a-b)})).filter(x=>x.ts.length)}
+function bkPrice(m,stu){if(!m.price)return h(m.note||'');
+ if(m.self)return stu?yenJ(m.price.s)+'（学生・税込）':yenJ(m.price.g)+'（税込）<small class="sub">公式LINEで予約完了の場合は'+yenJ(bkLineP())+'</small>';
+ return yenJ(stu&&m.price.s!=null?m.price.s:m.price.g)+'（税込）'}
+function bkPriceCard(m){if(!m.price)return '<span class="pnote">'+h(m.note||'')+'</span>';
+ if(m.self)return '<span class="price">'+yenJ(m.price.g)+'</span><small>税込</small><span class="ps">学生（22歳以下）'+yenJ(m.price.s)+'／公式LINEで予約完了なら'+yenJ(bkLineP())+'</span>';
+ return '<span class="price">'+yenJ(m.price.g)+'</span><small>税込</small>'+(m.price.s!=null?'<span class="ps">学生 '+yenJ(m.price.s)+'</span>':'')}
+const bkEmg=wait=>`<aside class="emg" role="note"><div><b>急なケガの方は、すぐお電話でご相談ください</b><p>ぶつけた・ひねった直後、腫れや痛みが強いとき、骨折・脱臼が心配なときは、${wait?'ネット予約（仮予約）の確定を待たずに、':''}お電話がいちばん早いです。</p></div><a class="btn" href="tel:${TEL.replace(/-/g,'')}">${TEL} に電話する</a></aside>`;
+const bkCands=ps=>'<ol class="cands">'+ps.map((x,i)=>`<li><span>第${i+1}希望</span>${mdw(x.d)} ${hm(x.t)}〜</li>`).join('')+'</ol>';
+function bkFld(id,label,type,val,req,ph,ac,hint){const e=BK.errs[id];
+ return `<div class="fld"><label for="${id}" class="lbl">${label}${req?'<span class="req">必須</span>':'<span class="opt">任意</span>'}</label><input id="${id}" type="${type}" value="${h(val||'')}" placeholder="${h(ph)}"${ac?' autocomplete="'+ac+'"':''}${e?' aria-invalid="true" aria-describedby="'+id+'-e"':''}>${hint?'<div class="hint">'+hint+'</div>':''}${e?'<div class="err" id="'+id+'-e">'+h(e)+'</div>':''}</div>`}
+function bkBoot(preview){BK={step:1,tab:'first',menu:'',picks:[],f:{name:'',kana:'',tel:'',email:'',student:'',sym:[],since:'',src:'',ref:'',req:''},errs:{},agree:false,data:null,err:'',done:null,preview:!!preview,busy:false,loadErr:''};
+ bkRender();bkLoad()}
+async function bkLoad(quiet){try{BK.data=await rpc('rsv_public_site',{p_code:CLINIC,p_from:bkJst().slice(0,10),p_days:62});BK.loadErr=''}catch(e){BK.loadErr='空き状況を読み込めませんでした。時間をおいてもう一度開くか、お電話・LINEでご予約ください。'}if(!quiet)bkRender()}
+function bkBody(){
+ if(!BK.data&&!BK.loadErr)return '<p class="lead" style="text-align:center">読み込み中…</p>';
+ if(BK.loadErr)return `<p class="warn">${h(BK.loadErr)}</p>`;
+ if(!bkOpen()&&!BK.preview)return bkSoon();
+ return [bkMenusV,bkCal,bkForm,bkConfirm,bkDone][BK.step-1]()}
+function bkSoon(){const n=bkNet();return `<div class="bk-soon"><h2 class="h2">${LEAF}ネット予約は ${h(bkJD(n.start))} から</h2>
+ <p>新しいネット予約は、<b>${h(bkJD(n.start))} 0時</b>から受け付けます。ご予約いただけるご来院日は <b>${h(bkJD(n.first))}</b> からです。</p>
+ <p>それまでのご予約・ご相談は、お電話か公式LINEでお願いします。</p>
+ <div class="vc-row"><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">LINEで予約する</a><a class="btn ghost" href="tel:${TEL.replace(/-/g,'')}">お電話 ${TEL}</a></div></div>`}
+function bkRender(){const names=['メニュー','日時','お客様情報','確認','受付'],st=BK.step,open=bkOpen()||BK.preview;
+ APP().innerHTML=`<div id="site" class="bk"><header class="s-top"><div class="s-in"><a class="s-logo" href="https://hosaka-seikotsuin.com/" target="_blank" rel="noopener"><img src="${LOGO}" alt="ほさか整骨院 Structural Body Care" width="210" height="64"></a><div class="s-tel"><small>お電話でのご予約・お問い合わせ</small><b><a href="tel:${TEL.replace(/-/g,'')}">TEL ${TEL}</a></b></div></div></header>
+ <section class="s-title"><div class="s-in"><div class="s-ttl">${LEAF}<h1>ネット予約</h1></div><p class="s-lead">完全予約制です。ご希望の日時を${bkMax()>1?'最大'+bkMax()+'つまで':''}仮予約でき、院から確定のご連絡をします。</p>
+ ${BK.preview&&!bkOpen()?'<p class="bk-prev" role="note">確認用の画面です（受付開始前のため、申し込みはできません）。</p>':''}
+ ${open&&BK.data?`<ol class="steps">${names.map((n,i)=>`<li class="${i+1===st?'on':i+1<st?'done':''}"${i+1===st?' aria-current="step"':''}><span>${i+1}</span>${n}</li>`).join('')}</ol>`:''}</div></section>
+ <div class="s-body">${bkBody()}</div>${bkFoot()}</div>`}
+function bkMenusV(){const e0=BK.err;BK.err='';const tab=BK.tab,list=bkMenus().filter(m=>m.kind===tab||(tab==='repeat'&&m.both)).sort((a,b)=>tab==='repeat'?(!!a.both-!!b.both):0);
+ const card=(m,i)=>`${tab==='repeat'&&m.both&&!(list[i-1]&&list[i-1].both)?'<h3 class="h3 newinj">新しいケガ（仕事中・通勤中・交通事故も）</h3><p class="hint" style="margin:-4px 0 10px">以前に来たことがある方でも、新しくケガをしたときは初診の扱いになります。</p>':''}<article class="mc"><div><h3>${m.kind==='first'?'<span class="tag first">初診</span>':''}${m.ins?'<span class="tag ins">'+h(BK_PUBTAG[m.id]||'保険')+'</span>':''}${m.self?'<span class="tag self">自費</span>':''}${h(tab==='repeat'?bkName(m):m.name)}</h3>${m.desc?'<p>'+h(m.desc)+'</p>':''}${m.id==='f2'?`<p class="emg-in">ケガをしてすぐの方は、ネット予約より<a href="tel:${TEL.replace(/-/g,'')}">お電話（${TEL}）</a>が早いです。</p>`:''}<div class="pr">${bkPriceCard(m)}</div>${m.showDur&&tab==='first'?'<div class="dur">所要 '+h(m.showDur)+'</div>':''}</div><div class="go"><button class="btn" data-bk="menu" data-id="${h(m.id)}">${tab==='repeat'?'日時を選ぶ':'空き状況を見る'}</button></div></article>`;
+ const bn=tab==='first'?`<aside class="line-bn"><div><small>公式LINEで予約完了なら</small><b>初回 ${yenJ(bkLineP())}</b></div><p>原因を確かめる初診を、初めての方にも受けてほしくてこの料金にしています。LINEなら来院前に症状を伺って準備ができ、施術後のご相談も同じLINEで続けられます。</p><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">LINEで予約する →</a></aside>`:'';
+ return `${e0?'<p class="warn" role="alert">'+h(e0)+'</p>':''}${bkEmg(false)}<div class="tabs" role="tablist"><button role="tab" aria-selected="${tab==='first'}" class="${tab==='first'?'on':''}" data-bk="tab" data-tab="first">初めての方</button><button role="tab" aria-selected="${tab==='repeat'}" class="${tab==='repeat'?'on':''}" data-bk="tab" data-tab="repeat">2回目以降の方<span class="tsub">（通院中の方）</span></button></div>
+ ${bn}<p class="lead">${tab==='first'?'初めての方は、問診・検査・施術までで70〜90分ほど（ケガの方は60分ほど）お時間をいただきます。':'院長と相談して決めたメニューをお選びください。わからない場合は「前回と同じ内容」で大丈夫です。お名前と電話番号は、院に登録しているものを入れてください。'}</p>
+ ${list.length?list.map(card).join(''):'<p class="empty">いまネットで受け付けているメニューはありません。お電話でご予約ください。</p>'}
+ ${tab==='repeat'?`<p class="hint" style="margin-top:14px">新しくケガをした方（交通事故・お仕事中のケガも）は、上の「新しいケガ」か<button class="lk" data-bk="tab" data-tab="first" style="color:var(--gt);text-decoration:underline">「初めての方」</button>からご予約ください。</p>`:''}`}
+function bkCal(){const m=bkM(BK.menu);if(!m){BK.step=1;return bkMenusV()}
+ const rows=bkSlots(m),mx=bkMax(),e=BK.err;BK.err='';
+ return `${e?'<p class="warn" role="alert">'+h(e)+'</p>':''}
+ <div class="pick-sum"><div><small>選んだメニュー</small><b>${h(bkName(m))}</b></div><button class="btn sage sm" data-bk="go" data-step="1">変更</button></div>
+ ${m.ins?bkEmg(true):''}
+ <h2 class="h2">${LEAF}ご希望の日時を選ぶ</h2>
+ <p class="lead" style="margin-bottom:12px">${mx>1?'下の日時から、ご希望を<b>最大'+mx+'つ</b>まで選べます。仮予約としてお取りし、院で確認して、そのうち1つで確定のご連絡をします。':'下の日時から1つ選んでください。仮予約としてお取りし、院で確認して確定のご連絡をします。'}</p>
+ ${rows.length?`<div class="pl">${rows.map(r=>`<div class="pl-d"><b>${h(mdw(r.d))}</b><div class="pl-t">${r.ts.map(t=>{const pi=BK.picks.findIndex(x=>x.d===r.d&&x.t===t);return `<button type="button" data-bk="slot" data-d="${r.d}" data-t="${t}" aria-pressed="${pi>=0}" aria-label="${h(mdw(r.d))} ${hm(t)}${pi>=0?'（第'+(pi+1)+'希望・押すと外します）':''}">${pi>=0?'<small>第'+(pi+1)+'希望</small>':''}${hm(t)}</button>`}).join('')}</div></div>`).join('')}</div>`:'<p class="empty" style="text-align:left">いま、ネットで選べる日時がありません。下のLINEかお電話でご相談ください。</p>'}
+ <div class="pl-help"><p><b>ご希望の時間がない方は、LINEでご相談ください。</b>${m.kind==='first'&&m.self?'公式LINEからのご予約なら、初回'+yenJ(bkLineP())+'です。':''}「この日の午前なら」「平日の夕方ならいつでも」のように送っていただければ、院からお時間をご案内します。</p><div class="vc-row"><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">LINEで相談する</a><span class="sub">お電話：${TEL}</span></div></div>
+ <p class="hint">ネット予約は、ご来院の前日まで受け付けています。当日のご予約は、お電話かLINEでお願いします。${m.ins?'ケガをしてすぐの方は、お電話がいちばん早いです。':''}</p>
+ <div class="picks" aria-live="polite"><div class="pk-l"><b>ご希望の日時</b> <span class="sub">${BK.picks.length}／${mx}</span>${BK.picks.length?'<ol>'+BK.picks.map((x,i)=>`<li><span>第${i+1}希望</span>${mdw(x.d)} ${hm(x.t)}〜<button class="x" data-bk="unpick" data-i="${i}" aria-label="第${i+1}希望を外す">×</button></li>`).join('')+'</ol>':'<p class="sub">上の日時を押して選んでください。'+(mx>1?'第1希望から順に、最大'+mx+'つまで選べます。':'')+'</p>'}</div><button class="btn" data-bk="to-form" ${BK.picks.length?'':'disabled'}>この${mx>1?'候補':'日時'}で次へ</button></div>`}
+function bkSum(){const m=bkM(BK.menu);return `<dl class="sum"><dt>メニュー</dt><dd>${h(bkName(m))}</dd><dt>ご希望</dt><dd>${bkCands(BK.picks)}</dd><dt>料金</dt><dd>${bkPrice(m,BK.f.student==='s')}</dd></dl>`}
+function bkForm(){const m=bkM(BK.menu),f=BK.f,first=m.kind==='first',srcs=Array.isArray(bkSet().srcs)?bkSet().srcs:[];
+ return `${bkSum()}<h2 class="h2">${LEAF}お客様情報</h2>
+ <form class="form" id="bk-f" novalidate>
+ ${bkFld('f-name','お名前','text',f.name,true,'例）宇都宮 花子','name')}${bkFld('f-kana','フリガナ','text',f.kana,true,'例）ウツノミヤ ハナコ')}${bkFld('f-tel','電話番号','tel',f.tel,true,'例）090-1234-5678','tel',first?'':'院に登録している電話番号を入れてください')}
+ ${bkFld('f-email','メールアドレス','email',f.email,false,'例）name@example.com','email','院からのご連絡に使うことがあります')}
+ <fieldset class="fld"><legend class="lbl">区分<span class="req">必須</span></legend><div class="chips"><label class="chip"><input type="radio" name="f-stu" value="g" ${f.student==='g'?'checked':''}>一般</label><label class="chip"><input type="radio" name="f-stu" value="s" ${f.student==='s'?'checked':''}>学生（22歳以下）</label></div>${BK.errs.stu?'<div class="err">'+h(BK.errs.stu)+'</div>':''}</fieldset>
+ ${first?`<fieldset class="fld"><legend class="lbl">気になる症状<span class="opt">いくつでも</span></legend><div class="chips">${BK_SYMS.map(s=>`<label class="chip"><input type="checkbox" name="f-sym" value="${h(s)}" ${f.sym.includes(s)?'checked':''}>${h(s)}</label>`).join('')}</div></fieldset>
+ <div class="fld"><label for="f-since" class="lbl">いつ頃からですか<span class="opt">任意</span></label><select id="f-since"><option value="">選んでください</option>${BK_SINCE.map(s=>`<option ${f.since===s?'selected':''}>${h(s)}</option>`).join('')}</select></div>
+ ${srcs.length?`<div class="fld"><label for="f-src" class="lbl">当院を知ったきっかけ<span class="opt">任意</span></label><select id="f-src"><option value="">選んでください</option>${srcs.map(x=>`<option ${f.src===x?'selected':''}>${h(x)}</option>`).join('')}</select></div>`:''}
+ <div class="fld"><label for="f-ref" class="lbl">ご紹介の方は、紹介してくださった方のお名前<span class="opt">任意</span></label><input id="f-ref" type="text" value="${h(f.ref)}"></div>`:''}
+ <div class="fld"><label for="f-req" class="lbl">${first?'そのほか気になること・ご要望':'ご要望・伝えておきたいこと'}<span class="opt">任意</span></label><textarea id="f-req" maxlength="300">${h(f.req)}</textarea></div>
+ <div class="acts"><button type="button" class="btn ghost" data-bk="go" data-step="2">戻る</button><button type="submit" class="btn">確認へ進む</button></div></form>`}
+function bkReadForm(){const f=BK.f,v=id=>{const e=$('#'+id);return e?e.value.trim():''};
+ f.name=v('f-name');f.kana=v('f-kana');f.tel=v('f-tel');f.email=v('f-email');f.since=v('f-since');f.src=v('f-src');f.ref=v('f-ref');f.req=v('f-req');
+ const st=document.querySelector('input[name=f-stu]:checked');f.student=st?st.value:'';f.sym=[...document.querySelectorAll('input[name=f-sym]:checked')].map(x=>x.value);
+ const E={},dg=f.tel.replace(/\D/g,'');
+ if(!f.name)E['f-name']='お名前を入れてください';else if(f.name.length>60)E['f-name']='60文字以内で入れてください';
+ if(!f.kana)E['f-kana']='フリガナを入れてください';
+ if(dg.length<10||dg.length>11)E['f-tel']='電話番号を、10けたか11けたで入れてください';
+ if(f.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))E['f-email']='メールアドレスの形を確かめてください';
+ if(!f.student)E.stu='一般か学生かを選んでください';
+ BK.errs=E;return !Object.keys(E).length}
+function bkConfirm(){const m=bkM(BK.menu),f=BK.f,first=m.kind==='first',hold=Number(bkSet().holdHours)||24;
+ return `<h2 class="h2">${LEAF}内容の確認</h2>
+ <dl class="sum"><dt>メニュー</dt><dd>${h(bkName(m))}</dd><dt>ご希望</dt><dd>${bkCands(BK.picks)}</dd><dt>料金</dt><dd>${bkPrice(m,f.student==='s')}</dd>
+ <dt>お名前</dt><dd>${h(f.name)}（${h(kata(f.kana))}）様</dd><dt>電話番号</dt><dd>${h(f.tel)}</dd><dt>メール</dt><dd>${h(f.email)||'<span class="sub">入力なし</span>'}</dd><dt>区分</dt><dd>${f.student==='s'?'学生（22歳以下）':'一般'}</dd>
+ ${first?`<dt>症状</dt><dd>${h(f.sym.join('、'))||'<span class="sub">選択なし</span>'}${f.since?'（'+h(f.since)+'）':''}</dd>`:''}${first&&f.src?`<dt>きっかけ</dt><dd>${h(f.src)}${f.ref?'（ご紹介：'+h(f.ref)+' 様）':''}</dd>`:''}${f.req?`<dt>ご要望</dt><dd>${h(f.req)}</dd>`:''}</dl>
+ <div class="policy"><h3>ご予約の前にご確認ください</h3><ul>
+  <li><b>この時点では仮予約です。</b>院で内容を確認し、${hold}時間以内に、ご希望のうち1つで確定のご連絡（お電話・メール・LINEのいずれか）をします。</li>
+  <li>ご来院は予約の10分前を目安にお越しください。</li>
+  ${first&&m.showDur?'<li>'+(m.ins?'初回は':'初めての方は')+h(m.showDur)+'お時間をいただきます。</li>':''}
+  ${m.id==='f4'||m.id==='r10'?'<li>仕事中・通勤中のケガは、健康保険ではなく労災保険の扱いです。勤務先の名前と、ケガをした日時・場所・状況をお知らせください。</li>':m.id==='f3'||m.id==='r9'?'<li>保険会社の名前と担当者がわかれば、お知らせください。</li>':m.ins?'<li>マイナ保険証または資格確認書をお持ちください。</li>':''}
+  <li>予約確定後の変更・キャンセルは原則お受けしていません。やむを得ない場合はお電話（${TEL}）でご相談ください。</li>
+  <li>悪質な場合はキャンセル料をいただくことがあります。</li>
+  <li>入力した内容は、ご予約とご来院の準備だけに使います。</li></ul>
+  <label class="chip"><input type="checkbox" id="f-agree" ${BK.agree?'checked':''}>上記を確認しました</label>${BK.errs.agree?'<div class="err" role="alert">'+h(BK.errs.agree)+'</div>':''}</div>
+ ${BK.err?'<p class="warn" role="alert">'+h(BK.err)+'</p>':''}
+ <div class="acts"><button class="btn ghost" data-bk="go" data-step="3">戻って直す</button><button class="btn" data-bk="book" ${BK.busy?'disabled':''}>${BK.busy?'送っています…':'仮予約を申し込む'}</button></div>`}
+function bkDone(){const d=BK.done,m=bkM(d.menu)||{name:''};
+ return `<h2 class="h2">${LEAF}仮予約を受け付けました</h2>
+ <div class="ticket"><div class="ticket-h"><small>受付番号</small><div class="no">${h(d.no)}</div></div>
+ <dl class="sum"><dt>ご希望</dt><dd>${bkCands(d.picks)}</dd><dt>メニュー</dt><dd>${h(bkName(m))}</dd><dt>お名前</dt><dd>${h(d.name)} 様</dd></dl>
+ <div class="ticket-f"><p><b>まだ予約は確定していません。</b>院で内容を確認し、ご希望のうち1つで確定のご連絡を、お電話（${h(d.tel)}）${d.email?'かメール（'+h(d.email)+'）':''}でします。</p>
+ <p>受付番号は、お問い合わせのときにお伝えください。確定したあとの変更・キャンセルは原則お受けしていません。ご来院は予約の10分前を目安に。駐車場あり（第2駐車場もあります）。</p>
+ <p>栃木県宇都宮市上戸祭町702-4　<span class="nw">TEL ${TEL}</span></p></div></div>
+ <div class="pre ln"><p><b>公式LINEと連携すると</b>、予約の確定やリマインドがLINEで届きます。</p><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">公式LINEを開く →</a></div>
+ <div class="acts"><button class="btn ghost" data-bk="restart">続けて別の予約を取る</button></div>`}
+function bkFoot(){return `<section class="s-cta"><p>お電話・LINEでもご予約いただけます</p><div class="row"><a class="cta" href="${BK_LINE}" target="_blank" rel="noopener">LINEで予約する<small>初回${yenJ(bkLineP())}（LINEで予約完了の方）</small></a><a class="cta" href="tel:${TEL.replace(/-/g,'')}">お電話で予約 ${TEL}<small>受付時間内におかけください</small></a></div></section>
+ <footer class="s-foot"><div class="s-in"><div><img src="${LOGO}" alt="ほさか整骨院 Structural Body Care" width="180" height="55"><div>〒320-0051 栃木県宇都宮市上戸祭町702-4<br>TEL ${TEL}（完全予約制）<br>駐車場あり（第2駐車場もあります）</div><p class="foot-note"><a href="https://hosaka-seikotsuin.com/" target="_blank" rel="noopener">公式ホームページへ</a></p></div>
+ <div><table class="hours"><caption class="sr">受付時間</caption><thead><tr><th scope="col">受付時間</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col" class="sat">土</th><th scope="col" class="sun">日・祝</th></tr></thead><tbody><tr><th scope="row">9:00〜13:00</th><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○<br><small>14:00まで</small></td><td>／</td></tr><tr><th scope="row">15:00〜20:00</th><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>／</td><td>／</td></tr></tbody></table><p class="foot-note">祝日は不定休です。営業時間はSNSやお電話でご確認ください。</p></div></div></footer>`}
+function bkTop(){window.scrollTo({top:0,behavior:'smooth'})}
+async function bkBook(){if(BK.busy)return;const ag=$('#f-agree');BK.agree=!!(ag&&ag.checked);BK.errs={};
+ if(!BK.agree){BK.errs.agree='内容を確認したら、チェックを入れてください';bkRender();return}
+ if(!bkOpen()){BK.err='確認用の画面のため、申し込みはできません（受付開始は'+bkJD(bkNet().start)+'からです）。';bkRender();return}
+ const f=BK.f,memo=[f.sym.length?'症状：'+f.sym.join('、')+(f.since?'（'+f.since+'）':''):'',f.src?'きっかけ：'+f.src:'',f.ref?'ご紹介：'+f.ref:'',f.req?'ご要望：'+f.req:''].filter(Boolean).join('／').slice(0,500);
+ BK.busy=true;BK.err='';bkRender();
+ try{const r=await rpc('rsv_public_book',{p_code:CLINIC,p:{name:f.name,kana:kata(f.kana),tel:f.tel,email:f.email,menu:BK.menu,student:f.student==='s'?'s':'',memo,picks:BK.picks.map(x=>({d:x.d,s:x.t}))}});
+  BK.done={no:r&&r.no||'',picks:BK.picks.slice(),menu:BK.menu,name:f.name,tel:f.tel,email:f.email};BK.step=5}
+ catch(e){const c=String(e.code||e.message||'');const k=Object.keys(BK_ERR).find(x=>c.includes(x));BK.err=k?BK_ERR[k]:'申し込みを送れませんでした。電波のよいところで、もう一度お試しください。続くときは、お電話かLINEでご連絡ください。';
+  if(k==='slot_taken'||k==='slot_not_offered'){BK.picks=[];BK.step=2;await bkLoad(true).catch(()=>{})}
+  else if(k==='bad_menu'){BK.step=1;BK.menu='';BK.picks=[];await bkLoad(true).catch(()=>{})}}
+ finally{BK.busy=false}bkRender();bkTop()}
+document.addEventListener('click',e=>{if(!BK)return;const a=e.target.closest('[data-bk]');if(!a)return;const k=a.dataset.bk;
+ if(k==='tab'){BK.tab=a.dataset.tab;bkRender();return}
+ if(k==='menu'){BK.menu=a.dataset.id;BK.picks=[];BK.step=2;bkRender();bkTop();return}
+ if(k==='go'){BK.step=Number(a.dataset.step);bkRender();bkTop();return}
+ if(k==='slot'){const d=a.dataset.d,t=Number(a.dataset.t),i=BK.picks.findIndex(x=>x.d===d&&x.t===t);
+  if(i>=0)BK.picks.splice(i,1);else if(BK.picks.length>=bkMax()){BK.err='選べるのは最大'+bkMax()+'つまでです。外してから選んでください。'}else BK.picks.push({d,t});
+  const y=window.scrollY;bkRender();window.scrollTo(0,y);return}
+ if(k==='unpick'){BK.picks.splice(Number(a.dataset.i),1);const y=window.scrollY;bkRender();window.scrollTo(0,y);return}
+ if(k==='to-form'){if(BK.picks.length){BK.step=3;bkRender();bkTop()}return}
+ if(k==='book'){bkBook();return}
+ if(k==='restart'){const pv=BK.preview;bkBoot(pv);bkTop();return}});
+document.addEventListener('submit',e=>{if(!BK||e.target.id!=='bk-f')return;e.preventDefault();if(bkReadForm()){BK.step=4;BK.agree=false;bkRender();bkTop()}else{bkRender();const x=document.querySelector('[aria-invalid=true]')||document.querySelector('#bk-f .err');if(x){x.scrollIntoView({block:'center'});if(x.focus)x.focus()}}});
 addEventListener('hashchange',boot);
 boot();
 
