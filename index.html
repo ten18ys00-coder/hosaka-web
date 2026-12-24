@@ -1583,7 +1583,6 @@ const bkNet=()=>{const n=(BK.data&&BK.data.net)||{};return {start:n.start||'2027
 const bkOpen=()=>bkJst().slice(0,10)>=bkNet().start;
 const bkSet=()=>(BK.data&&BK.data.site)||{};
 const bkMax=()=>Math.min(3,Math.max(1,Number(bkSet().maxPicks)||3));
-const bkLineP=()=>Number(bkSet().linePrice)||8000;
 const bkMenus=()=>((BK.data&&BK.data.menus)||[]);
 const bkM=id=>bkMenus().find(m=>m.id===id)||null;
 const bkName=m=>m?(BK_PUBN[m.id]||m.name):'';
@@ -1592,10 +1591,10 @@ const bkJD=d=>{const [y,mo,da]=d.split('-').map(Number);return `${y}年${mo}月$
 function bkSlots(m){const S2=(BK.data&&BK.data.slots)||{},k=bkKind(m),f=bkNet().first,t0=bkJst().slice(0,10);
  return Object.keys(S2).filter(d=>d>=f&&d>t0).sort().map(d=>({d,ts:((S2[d]||{})[k]||[]).map(Number).sort((a,b)=>a-b)})).filter(x=>x.ts.length)}
 function bkPrice(m,stu){if(!m.price)return h(m.note||'');
- if(m.self)return stu?yenJ(m.price.s)+'（学生・税込）':yenJ(m.price.g)+'（税込）<small class="sub">公式LINEで予約完了の場合は'+yenJ(bkLineP())+'</small>';
+ if(m.self)return stu?yenJ(m.price.s)+'（学生・税込）':yenJ(m.price.g)+'（税込）';
  return yenJ(stu&&m.price.s!=null?m.price.s:m.price.g)+'（税込）'}
 function bkPriceCard(m){if(!m.price)return '<span class="pnote">'+h(m.note||'')+'</span>';
- if(m.self)return '<span class="price">'+yenJ(m.price.g)+'</span><small>税込</small><span class="ps">学生（22歳以下）'+yenJ(m.price.s)+'／公式LINEで予約完了なら'+yenJ(bkLineP())+'</span>';
+ if(m.self)return '<span class="price">'+yenJ(m.price.g)+'</span><small>税込</small><span class="ps">学生（22歳以下）'+yenJ(m.price.s)+'</span>';
  return '<span class="price">'+yenJ(m.price.g)+'</span><small>税込</small>'+(m.price.s!=null?'<span class="ps">学生 '+yenJ(m.price.s)+'</span>':'')}
 const bkEmg=wait=>`<aside class="emg" role="note"><div><b>急なケガの方は、すぐお電話でご相談ください</b><p>ぶつけた・ひねった直後、腫れや痛みが強いとき、骨折・脱臼が心配なときは、${wait?'ネット予約（仮予約）の確定を待たずに、':''}お電話がいちばん早いです。</p></div><a class="btn" href="tel:${TEL.replace(/-/g,'')}">${TEL} に電話する</a></aside>`;
 const bkCands=ps=>'<ol class="cands">'+ps.map((x,i)=>`<li><span>第${i+1}希望</span>${mdw(x.d)} ${hm(x.t)}〜</li>`).join('')+'</ol>';
@@ -1621,7 +1620,7 @@ function bkRender(){const names=['メニュー','日時','お客様情報','確�
  <div class="s-body">${bkBody()}</div>${bkFoot()}</div>`}
 function bkMenusV(){const e0=BK.err;BK.err='';const tab=BK.tab,list=bkMenus().filter(m=>m.kind===tab||(tab==='repeat'&&m.both)).sort((a,b)=>tab==='repeat'?(!!a.both-!!b.both):0);
  const card=(m,i)=>`${tab==='repeat'&&m.both&&!(list[i-1]&&list[i-1].both)?'<h3 class="h3 newinj">新しいケガ（仕事中・通勤中・交通事故も）</h3><p class="hint" style="margin:-4px 0 10px">以前に来たことがある方でも、新しくケガをしたときは初診の扱いになります。</p>':''}<article class="mc"><div><h3>${m.kind==='first'?'<span class="tag first">初診</span>':''}${m.ins?'<span class="tag ins">'+h(BK_PUBTAG[m.id]||'保険')+'</span>':''}${m.self?'<span class="tag self">自費</span>':''}${h(tab==='repeat'?bkName(m):m.name)}</h3>${m.desc?'<p>'+h(m.desc)+'</p>':''}${m.id==='f2'?`<p class="emg-in">ケガをしてすぐの方は、ネット予約より<a href="tel:${TEL.replace(/-/g,'')}">お電話（${TEL}）</a>が早いです。</p>`:''}<div class="pr">${bkPriceCard(m)}</div>${m.showDur&&tab==='first'?'<div class="dur">所要 '+h(m.showDur)+'</div>':''}</div><div class="go"><button class="btn" data-bk="menu" data-id="${h(m.id)}">${tab==='repeat'?'日時を選ぶ':'空き状況を見る'}</button></div></article>`;
- const bn=tab==='first'?`<aside class="line-bn"><div><small>公式LINEで予約完了なら</small><b>初回 ${yenJ(bkLineP())}</b></div><p>原因を確かめる初診を、初めての方にも受けてほしくてこの料金にしています。LINEなら来院前に症状を伺って準備ができ、施術後のご相談も同じLINEで続けられます。</p><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">LINEで予約する →</a></aside>`:'';
+ const bn=tab==='first'?`<aside class="line-bn"><div><small>ネット予約のほかに</small><b>LINEでもご予約</b></div><p>LINEなら来院前に症状を伺って準備ができ、施術後のご相談も同じLINEで続けられます。</p><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">LINEで予約する →</a></aside>`:'';
  return `${e0?'<p class="warn" role="alert">'+h(e0)+'</p>':''}${bkEmg(false)}<div class="tabs" role="tablist"><button role="tab" aria-selected="${tab==='first'}" class="${tab==='first'?'on':''}" data-bk="tab" data-tab="first">初めての方</button><button role="tab" aria-selected="${tab==='repeat'}" class="${tab==='repeat'?'on':''}" data-bk="tab" data-tab="repeat">2回目以降の方<span class="tsub">（通院中の方）</span></button></div>
  ${bn}<p class="lead">${tab==='first'?'初めての方は、問診・検査・施術までで70〜90分ほど（ケガの方は60分ほど）お時間をいただきます。':'院長と相談して決めたメニューをお選びください。わからない場合は「前回と同じ内容」で大丈夫です。お名前と電話番号は、院に登録しているものを入れてください。'}</p>
  ${list.length?list.map(card).join(''):'<p class="empty">いまネットで受け付けているメニューはありません。お電話でご予約ください。</p>'}
@@ -1634,7 +1633,7 @@ function bkCal(){const m=bkM(BK.menu);if(!m){BK.step=1;return bkMenusV()}
  <h2 class="h2">${LEAF}ご希望の日時を選ぶ</h2>
  <p class="lead" style="margin-bottom:12px">${mx>1?'下の日時から、ご希望を<b>最大'+mx+'つ</b>まで選べます。仮予約としてお取りし、院で確認して、そのうち1つで確定のご連絡をします。':'下の日時から1つ選んでください。仮予約としてお取りし、院で確認して確定のご連絡をします。'}</p>
  ${rows.length?`<div class="pl">${rows.map(r=>`<div class="pl-d"><b>${h(mdw(r.d))}</b><div class="pl-t">${r.ts.map(t=>{const pi=BK.picks.findIndex(x=>x.d===r.d&&x.t===t);return `<button type="button" data-bk="slot" data-d="${r.d}" data-t="${t}" aria-pressed="${pi>=0}" aria-label="${h(mdw(r.d))} ${hm(t)}${pi>=0?'（第'+(pi+1)+'希望・押すと外します）':''}">${pi>=0?'<small>第'+(pi+1)+'希望</small>':''}${hm(t)}</button>`}).join('')}</div></div>`).join('')}</div>`:'<p class="empty" style="text-align:left">いま、ネットで選べる日時がありません。下のLINEかお電話でご相談ください。</p>'}
- <div class="pl-help"><p><b>ご希望の時間がない方は、LINEでご相談ください。</b>${m.kind==='first'&&m.self?'公式LINEからのご予約なら、初回'+yenJ(bkLineP())+'です。':''}「この日の午前なら」「平日の夕方ならいつでも」のように送っていただければ、院からお時間をご案内します。</p><div class="vc-row"><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">LINEで相談する</a><span class="sub">お電話：${TEL}</span></div></div>
+ <div class="pl-help"><p><b>ご希望の時間がない方は、LINEでご相談ください。</b>「この日の午前なら」「平日の夕方ならいつでも」のように送っていただければ、院からお時間をご案内します。</p><div class="vc-row"><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">LINEで相談する</a><span class="sub">お電話：${TEL}</span></div></div>
  <p class="hint">ネット予約は、ご来院の前日まで受け付けています。当日のご予約は、お電話かLINEでお願いします。${m.ins?'ケガをしてすぐの方は、お電話がいちばん早いです。':''}</p>
  <div class="picks" aria-live="polite"><div class="pk-l"><b>ご希望の日時</b> <span class="sub">${BK.picks.length}／${mx}</span>${BK.picks.length?'<ol>'+BK.picks.map((x,i)=>`<li><span>第${i+1}希望</span>${mdw(x.d)} ${hm(x.t)}〜<button class="x" data-bk="unpick" data-i="${i}" aria-label="第${i+1}希望を外す">×</button></li>`).join('')+'</ol>':'<p class="sub">上の日時を押して選んでください。'+(mx>1?'第1希望から順に、最大'+mx+'つまで選べます。':'')+'</p>'}</div><button class="btn" data-bk="to-form" ${BK.picks.length?'':'disabled'}>この${mx>1?'候補':'日時'}で次へ</button></div>`}
 function bkSum(){const m=bkM(BK.menu);return `<dl class="sum"><dt>メニュー</dt><dd>${h(bkName(m))}</dd><dt>ご希望</dt><dd>${bkCands(BK.picks)}</dd><dt>料金</dt><dd>${bkPrice(m,BK.f.student==='s')}</dd></dl>`}
@@ -1685,7 +1684,7 @@ function bkDone(){const d=BK.done,m=bkM(d.menu)||{name:''};
  <p>栃木県宇都宮市上戸祭町702-4　<span class="nw">TEL ${TEL}</span></p></div></div>
  <div class="pre ln"><p><b>公式LINEと連携すると</b>、予約の確定やリマインドがLINEで届きます。</p><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">公式LINEを開く →</a></div>
  <div class="acts"><button class="btn ghost" data-bk="restart">続けて別の予約を取る</button></div>`}
-function bkFoot(){return `<section class="s-cta"><p>お電話・LINEでもご予約いただけます</p><div class="row"><a class="cta" href="${BK_LINE}" target="_blank" rel="noopener">LINEで予約する<small>初回${yenJ(bkLineP())}（LINEで予約完了の方）</small></a><a class="cta" href="tel:${TEL.replace(/-/g,'')}">お電話で予約 ${TEL}<small>受付時間内におかけください</small></a></div></section>
+function bkFoot(){return `<section class="s-cta"><p>お電話・LINEでもご予約いただけます</p><div class="row"><a class="cta" href="${BK_LINE}" target="_blank" rel="noopener">LINEで予約する<small>ご希望の時間のご相談もできます</small></a><a class="cta" href="tel:${TEL.replace(/-/g,'')}">お電話で予約 ${TEL}<small>受付時間内におかけください</small></a></div></section>
  <footer class="s-foot"><div class="s-in"><div><img src="${LOGO}" alt="ほさか整骨院 Structural Body Care" width="180" height="55"><div>〒320-0051 栃木県宇都宮市上戸祭町702-4<br>TEL ${TEL}（予約制）<br>駐車場あり（第2駐車場もあります）</div><p class="foot-note"><a href="https://hosaka-seikotsuin.com/" target="_blank" rel="noopener">公式ホームページへ</a></p></div>
  <div><table class="hours"><caption class="sr">受付時間</caption><thead><tr><th scope="col">受付時間</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col" class="sat">土</th><th scope="col" class="sun">日・祝</th></tr></thead><tbody><tr><th scope="row">9:00〜13:00</th><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○<br><small>14:00まで</small></td><td>／</td></tr><tr><th scope="row">15:00〜20:00</th><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>／</td><td>／</td></tr></tbody></table><p class="foot-note">祝日は不定休です。営業時間はSNSやお電話でご確認ください。</p></div></div></footer>`}
 function bkTop(){window.scrollTo({top:0,behavior:'smooth'})}
