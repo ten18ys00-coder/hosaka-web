@@ -987,6 +987,20 @@ table{font-size:13px}
 .ks .bd-tools button{min-height:48px;font-size:16px}
 .ks-send{position:sticky;bottom:0;background:linear-gradient(transparent,#fbfaf7 30%);padding:18px 0 8px;display:flex;justify-content:center}
 .ks-send .btn{min-height:60px;font-size:20px;padding:0 40px}
+.ks [hidden]{display:none!important}
+.mq-time{font-size:16px;line-height:1.8;margin:-6px 0 8px}
+.mq-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;list-style:none;padding:0;margin:14px 0 10px}
+.mq-steps button{width:100%;min-height:56px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--sub);font-size:13px;line-height:1.3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;cursor:pointer}
+.mq-steps button span{font-weight:700;font-size:17px}
+.mq-steps .on button{border-color:var(--g);background:var(--g);color:#fff}
+.mq-steps .done button{border-color:var(--g);color:var(--g)}
+.mq-pgt{font-family:var(--mincho);font-size:22px;color:var(--g);margin:8px 0 2px}
+.mq-pgs{margin:0 0 12px}
+.mq-pre{background:var(--goldtint);border-radius:12px;padding:12px 16px;margin:0 0 12px}
+.mq-pre h4{margin:0 0 6px;font-size:17px}
+.mq-pre dl{margin:0;display:grid;gap:4px}.mq-pre dl div{display:flex;gap:12px;flex-wrap:wrap}.mq-pre dt{color:var(--sub);min-width:11.5em}.mq-pre dd{margin:0}
+.mq-nav{gap:12px}.mq-nav .btn.ghost{background:#fff;min-width:140px}
+@media (max-width:520px){.mq-steps button{font-size:0;min-height:46px}.mq-steps button span{font-size:17px}}
 .ks-done{min-height:80vh;display:grid;place-items:center;text-align:center}
 .ks-done b{display:block;font-family:var(--mincho);font-size:30px;color:var(--g);margin:0 0 10px}
 .ks-staff{position:fixed;right:10px;top:10px;font-size:13px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px;user-select:none;-webkit-user-select:none}
@@ -1017,6 +1031,12 @@ table{font-size:13px}
 .more-m{margin:14px 0 0}.more-m>summary{cursor:pointer;font-weight:700;color:var(--gt);padding:10px 0}
 .bk.jun{left:auto;right:4px;width:36%;background:#f4f0fa;border-color:#8b74b5;color:#4a3d63}.bk.half{right:calc(36% + 8px)}
 .wk-b .bk.jun{right:2px;width:42%}.wk-b .bk.half{right:calc(42% + 4px)}
+.ev-tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#a0522d;border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px}
+.rt.ev-t{background:#fbeee3;border-color:#e3b897;color:#7a3a12}
+.ev-box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 12px;background:#fff;display:grid;gap:4px}
+.ev-hd{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ev-now{margin:2px 0 0;font-weight:700;color:#7a3a12}
+.ev-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}.ev-ctl select{width:auto}
 .bk .jt{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:#8b74b5;border-radius:4px;padding:0 4px;margin-right:4px;vertical-align:1px}
 .tanto-g{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}.tanto-g .panel{margin:0}
 .tlist{list-style:none;margin:0;padding:0}.tlist li{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line2)}.tlist li:last-child{border-bottom:0}.tlist .grow{flex:1 1 220px;min-width:0}.tlist .lk.grow{text-align:left}
@@ -1267,6 +1287,39 @@ table{font-size:13px}
 .ntl .tv{margin-top:12px}.ntl .tv summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}.ntl-step{margin:8px 0 0;padding-left:1.4em;line-height:1.8}.ntl-step li{margin-bottom:6px}.ntl code{font-size:13px;background:var(--paper);padding:0 6px;border-radius:4px}
 .ntl-code{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}.ntl-cv{margin:8px 0 0;font-size:24px;font-weight:700;letter-spacing:.06em;user-select:all}
 .ok-t{font-size:13px;font-weight:700;color:var(--g)}.warn-t{font-size:13px;font-weight:700;color:var(--gold)}
+
+.mk-kpis{margin:0 0 14px}.mk-kpis .v small{font-size:14px;font-weight:700;margin-left:2px}.mk-kpis .kpi.mk-me{background:var(--goldtint)}
+.mk-al{color:var(--ink);border-left:4px solid var(--gold)}
+.mk-k{flex-wrap:wrap}
+.mk-sum{margin:0;font-size:15px}
+.mk-c{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}.mk-c.on{border-left:4px solid var(--g)}.mk-c.me{border-left:4px solid var(--gold)}.mk-c.dim{opacity:.7}
+.mk-c h4{margin:6px 0 8px;font-size:16px;line-height:1.5}
+.mk-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.mk-st{font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;white-space:nowrap}
+.mk-st.t-ok{background:var(--gtint);color:var(--g)}.mk-st.t-run{background:#e6eef8;color:#1f4f82}.mk-st.t-me{background:var(--goldtint);color:#7a5b0e}.mk-st.t-warn{background:#fff1cc;color:#7a5b0e}.mk-st.t-ng{background:#fde8e6;color:#b3261e}.mk-st.t-off{background:var(--paper);color:var(--sub)}
+.mk-sel{font:inherit;font-size:14px;min-height:36px;padding:2px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:11em}
+.mk-dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px 16px;margin:0}
+.mk-dl>div{min-width:0}.mk-dl>div.w{grid-column:1/-1}.mk-dl dt{font-size:12px;font-weight:700;color:var(--sub)}.mk-dl dd{margin:0;line-height:1.6;overflow-wrap:anywhere}.mk-dl small{color:var(--sub);margin-left:4px}
+.mk-late{color:#b3261e;font-weight:700}.mk-near{color:#7a5b0e;font-weight:700}
+.mk-met{margin:8px 0 0;background:var(--paper);border-radius:8px;padding:6px 10px;font-size:14px}
+.mk-last{margin:8px 0 0;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.mk-log{margin:6px 0 0;font-size:13px}.mk-log summary{cursor:pointer;color:var(--g);font-weight:700;min-height:32px;display:flex;align-items:center}.mk-log ul{margin:4px 0 0;padding-left:1.2em;display:grid;gap:4px;color:var(--sub)}
+.mk-g{margin:6px 0 -4px}
+.mk-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mk-f>.w{grid-column:1/-1}.mk-f textarea{width:100%;font:inherit}
+@media (max-width:640px){.mk-f{grid-template-columns:1fr}.mk-sel{max-width:100%}}
+.mk-cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.mk-cmp-i{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}.mk-cmp-i .l{font-weight:700;font-size:14px}.mk-cmp-i .d{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.5}
+.mk-cmp-v{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:4px;font-size:20px}.mk-cmp-v small{display:block;font-size:11px;color:var(--sub);font-weight:700}.mk-cmp-v .ar{color:var(--sub);font-size:16px}
+.mk-up{font-size:14px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--paper);color:var(--sub)}.mk-up.p{background:var(--gtint);color:var(--g)}.mk-up.m{background:#fde8e6;color:#b3261e}
+.mk-bars{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.mk-bars li{display:grid;grid-template-columns:11.5em 1fr 6.5em 5.5em;align-items:center;gap:8px;font-size:14px}
+.mk-bars .tr{background:var(--paper);border-radius:6px;height:14px;overflow:hidden}.mk-bars .br{display:block;height:100%;background:#b9c4cf;border-radius:6px}.mk-bars .br.on{background:var(--g)}.mk-bars .br.pt{opacity:.55}
+.mk-bars .n{text-align:right;font-variant-numeric:tabular-nums}.mk-bars .n small{color:var(--sub);font-size:11px}.mk-bars .f{font-size:12px;color:var(--sub)}
+.mk-tw{overflow-x:auto;margin-top:6px;border:1px solid var(--line);border-radius:10px}
+.mk-t{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}.mk-t th,.mk-t td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.mk-t th:first-child,.mk-t td:nth-child(2){text-align:left}.mk-t thead th{background:var(--paper);font-size:12px;color:var(--sub)}.mk-t tbody th{font-weight:700}
+@media (max-width:640px){.mk-bars li{grid-template-columns:7.5em 1fr 4.5em}.mk-bars .f{display:none}}
+.mk-sp{margin:4px 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}.mk-sp .mk-g{margin-top:0}
+.mk-sp-k{display:flex;flex-wrap:wrap;gap:10px 28px;margin:4px 0 8px}.mk-sp-k>div{display:flex;flex-direction:column}.mk-sp-k .l{font-size:12px;color:var(--sub);font-weight:700}.mk-sp-k b{font-size:24px}.mk-sp-k .d{font-size:12px;color:var(--sub)}
+.mk-sp .mk-tw{background:#fff}.mk-sp .mk-t tbody th small{display:block;font-weight:400;font-size:12px;color:var(--sub);white-space:normal;max-width:22em}.mk-sp .mk-t td small{color:var(--sub);font-size:11px;margin-left:2px}.mk-sp .mk-t tfoot th,.mk-sp .mk-t tfoot td{font-weight:700;background:var(--paper)}
 
 
 body{background:#fbfaf7;font-size:17px}
@@ -1562,7 +1615,7 @@ function bkSoon(){const n=bkNet();return `<div class="bk-soon"><h2 class="h2">${
  <div class="vc-row"><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">LINEで予約する</a><a class="btn ghost" href="tel:${TEL.replace(/-/g,'')}">お電話 ${TEL}</a></div></div>`}
 function bkRender(){const names=['メニュー','日時','お客様情報','確認','受付'],st=BK.step,open=bkOpen()||BK.preview;
  APP().innerHTML=`<div id="site" class="bk"><header class="s-top"><div class="s-in"><a class="s-logo" href="https://hosaka-seikotsuin.com/" target="_blank" rel="noopener"><img src="${LOGO}" alt="ほさか整骨院 Structural Body Care" width="210" height="64"></a><div class="s-tel"><small>お電話でのご予約・お問い合わせ</small><b><a href="tel:${TEL.replace(/-/g,'')}">TEL ${TEL}</a></b></div></div></header>
- <section class="s-title"><div class="s-in"><div class="s-ttl">${LEAF}<h1>ネット予約</h1></div><p class="s-lead">完全予約制です。ご希望の日時を${bkMax()>1?'最大'+bkMax()+'つまで':''}仮予約でき、院から確定のご連絡をします。</p>
+ <section class="s-title"><div class="s-in"><div class="s-ttl">${LEAF}<h1>ネット予約</h1></div><p class="s-lead">予約制です。ご希望の日時を${bkMax()>1?'最大'+bkMax()+'つまで':''}仮予約でき、院から確定のご連絡をします。</p>
  ${BK.preview&&!bkOpen()?'<p class="bk-prev" role="note">確認用の画面です（受付開始前のため、申し込みはできません）。</p>':''}
  ${open&&BK.data?`<ol class="steps">${names.map((n,i)=>`<li class="${i+1===st?'on':i+1<st?'done':''}"${i+1===st?' aria-current="step"':''}><span>${i+1}</span>${n}</li>`).join('')}</ol>`:''}</div></section>
  <div class="s-body">${bkBody()}</div>${bkFoot()}</div>`}
@@ -1633,7 +1686,7 @@ function bkDone(){const d=BK.done,m=bkM(d.menu)||{name:''};
  <div class="pre ln"><p><b>公式LINEと連携すると</b>、予約の確定やリマインドがLINEで届きます。</p><a class="btn line" href="${BK_LINE}" target="_blank" rel="noopener">公式LINEを開く →</a></div>
  <div class="acts"><button class="btn ghost" data-bk="restart">続けて別の予約を取る</button></div>`}
 function bkFoot(){return `<section class="s-cta"><p>お電話・LINEでもご予約いただけます</p><div class="row"><a class="cta" href="${BK_LINE}" target="_blank" rel="noopener">LINEで予約する<small>初回${yenJ(bkLineP())}（LINEで予約完了の方）</small></a><a class="cta" href="tel:${TEL.replace(/-/g,'')}">お電話で予約 ${TEL}<small>受付時間内におかけください</small></a></div></section>
- <footer class="s-foot"><div class="s-in"><div><img src="${LOGO}" alt="ほさか整骨院 Structural Body Care" width="180" height="55"><div>〒320-0051 栃木県宇都宮市上戸祭町702-4<br>TEL ${TEL}（完全予約制）<br>駐車場あり（第2駐車場もあります）</div><p class="foot-note"><a href="https://hosaka-seikotsuin.com/" target="_blank" rel="noopener">公式ホームページへ</a></p></div>
+ <footer class="s-foot"><div class="s-in"><div><img src="${LOGO}" alt="ほさか整骨院 Structural Body Care" width="180" height="55"><div>〒320-0051 栃木県宇都宮市上戸祭町702-4<br>TEL ${TEL}（予約制）<br>駐車場あり（第2駐車場もあります）</div><p class="foot-note"><a href="https://hosaka-seikotsuin.com/" target="_blank" rel="noopener">公式ホームページへ</a></p></div>
  <div><table class="hours"><caption class="sr">受付時間</caption><thead><tr><th scope="col">受付時間</th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col" class="sat">土</th><th scope="col" class="sun">日・祝</th></tr></thead><tbody><tr><th scope="row">9:00〜13:00</th><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>○<br><small>14:00まで</small></td><td>／</td></tr><tr><th scope="row">15:00〜20:00</th><td>○</td><td>○</td><td>○</td><td>○</td><td>○</td><td>／</td><td>／</td></tr></tbody></table><p class="foot-note">祝日は不定休です。営業時間はSNSやお電話でご確認ください。</p></div></div></footer>`}
 function bkTop(){window.scrollTo({top:0,behavior:'smooth'})}
 async function bkBook(){if(BK.busy)return;const ag=$('#f-agree');BK.agree=!!(ag&&ag.checked);BK.errs={};
